@@ -7,7 +7,7 @@ aliases:
 # 第 9 章 · 贪心算法 · AI 精讲
 
 > **课件来源**：`ADS09Greedy_Stu.ppt` / `ADS09Greedy_Tch.ppt`（各 17 页，教师版含答案）
-> **本章主线**：**每一步都做当前看起来最好的选择，且永不反悔** → 但「局部最优 = 全局最优」**只在特定条件下成立**（贪心选择性质 + 最优子结构）→ 用**活动选择（activity selection）**演示「四个贪心规则里只有第三个错、第四个对」→ 用**Huffman 编码**演示贪心的严格证明与 $O(C\log C)$ 实现。
+> **本章主线**：**每一步都做当前看起来最好的选择，且永不反悔** → 但「局部最优 = 全局最优」**只在特定条件下成立**（贪心选择性质 + 最优子结构）→ 用<strong>活动选择（activity selection）</strong>演示「四个贪心规则里只有第三个错、第四个对」→ 用**Huffman 编码**演示贪心的严格证明与 $O(C\log C)$ 实现。
 
 ---
 
@@ -89,7 +89,7 @@ $$c_{ij} = \max_{a_k \in S_{ij}}\left\{ c_{ik} + c_{kj} + 1 \right\}$$
 | **Rule 3** | 选**与其他剩余活动冲突最少**（fewest conflicts）的 | ✗ | 冲突数少 ≠ 能被选进最优解（局部最「孤僻」的活动可能占用关键时段） |
 | **Rule 4** | 选**结束最早**（ends first）的 | ✓ | —— |
 
-**Rule 4 为什么对？** 因为**「资源尽早空闲下来」**（resource becomes free as soon as possible）—— 结束最早的活动留下的剩余时间最多，后续可选空间最大。这是「**尽早释放资源**」这一朴素直觉的严格化。
+**Rule 4 为什么对？** 因为<strong>「资源尽早空闲下来」</strong>（resource becomes free as soon as possible）—— 结束最早的活动留下的剩余时间最多，后续可选空间最大。这是「**尽早释放资源**」这一朴素直觉的严格化。
 
 ![图 9-3 四个贪心规则：只有「结束最早」（Rule 4）是正确的](ADS/pictures/Chapter%209%20%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%20AI%E7%B2%BE%E8%AE%B2/fig03_slide06.webp)
 
@@ -136,7 +136,7 @@ $$c_{1j} = \max\left\{\, c_{1,j-1},\ w_j + c_{1,k(j)} \right\}$$
 
 **反例直觉**：一个权重巨大的长活动，可能独吞整个时间段仍优于「塞进很多短活动」。**无权时有「数量最大化」的结构，带权后「数量」不再是目标** → 贪心失效。
 
-> 课件金句：**「Beneath every greedy algorithm, there is almost always a more cumbersome dynamic-programming solution.」**
+> 课件金句：<strong>「Beneath every greedy algorithm, there is almost always a more cumbersome dynamic-programming solution.」</strong>
 > （每个贪心算法的背后，几乎总有一个更笨重的 DP 解法。）—— 贪心往往是 DP 在特殊结构下「被化简」的结果。
 
 ---

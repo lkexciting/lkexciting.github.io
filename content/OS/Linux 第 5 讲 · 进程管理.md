@@ -88,7 +88,7 @@ aliases:
 
 课件按旧内部编号把优先级分为实时区和普通区，较小内部编号可能更高；不能和 Windows 中数字越大通常优先级越高的编号体系混用。
 
-**主动让出（Voluntary Switch）**：等待资源、睡眠等；** 被动切换（Involuntary Switch）**：时间配额耗尽或更高优先级实体就绪等。`need_resched` 表示需要重新调度，不等于在任意指令位置立即安全切换。
+**主动让出（Voluntary Switch）**：等待资源、睡眠等；<strong> 被动切换（Involuntary Switch）</strong>：时间配额耗尽或更高优先级实体就绪等。`need_resched` 表示需要重新调度，不等于在任意指令位置立即安全切换。
 
 ## 5. 自测与术语（Review）
 

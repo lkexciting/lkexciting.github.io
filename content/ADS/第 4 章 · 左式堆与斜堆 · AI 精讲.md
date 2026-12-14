@@ -21,7 +21,7 @@ aliases:
 | 额外字段 | 无（数组下标隐含） | `Npl`（int） | **无** |
 | 形状 | 完全二叉树（complete） | 不一定完全，但**向左倾斜** | 无约束（自调整） |
 
-**一句话**：**「堆（heap）= 结构性质（structure property）+ 序性质（order property）」**。左式堆与斜堆保留**序性质**（父 ≤ 子），只把**结构性质**从「完全二叉树」换成「左偏 / 无所谓」，换来 $O(\log N)$ 的 merge。
+**一句话**：<strong>「堆（heap）= 结构性质（structure property）+ 序性质（order property）」</strong>。左式堆与斜堆保留**序性质**（父 ≤ 子），只把**结构性质**从「完全二叉树」换成「左偏 / 无所谓」，换来 $O(\log N)$ 的 merge。
 
 **术语对照**
 
@@ -41,7 +41,7 @@ aliases:
 
 **目标（Target）**：把 merge 加速到 $O(\log N)$，同时保持 `Insert`、`DeleteMin` 也是 $O(\log N)$。
 
-**代价**：放弃「完全二叉树」的结构性质 → 用**指针（链式）**表示，并引入新的结构约束。
+**代价**：放弃「完全二叉树」的结构性质 → 用<strong>指针（链式）</strong>表示，并引入新的结构约束。
 
 ---
 
@@ -162,7 +162,7 @@ static PriorityQueue Merge1( PriorityQueue H1, PriorityQueue H2 )
 
 - **优点**：不需要额外空间维护路径长度；不需要测试（test）来决定是否交换 —— 代码更短、常数更小。
 - **缺点**：单次操作可能很慢（最坏 $O(N)$），只有**摊还** $O(\log N)$；树形完全由访问历史决定，**不可预测**。
-- **开放问题（open problem）**：左式堆与斜堆的**期望右路径长度（expected right path length）**的精确值仍是未解问题 —— 说明这类自调整结构的平均行为很难分析。
+- **开放问题（open problem）**：左式堆与斜堆的<strong>期望右路径长度（expected right path length）</strong>的精确值仍是未解问题 —— 说明这类自调整结构的平均行为很难分析。
 
 ---
 

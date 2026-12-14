@@ -12,7 +12,7 @@ aliases:
 # 第 4 章 · MAC 子层
 
 >
-> **英文考试适应方式：**专业术语和机制名称优先保留 English，首次出现配中文解释；计算推导仍用中文讲清。练习时先识别英文题目中的 givens / assumptions / unknowns（已知条件/假设/待求量），最后尝试用简短英文写出结论。
+> <strong>英文考试适应方式：</strong>专业术语和机制名称优先保留 English，首次出现配中文解释；计算推导仍用中文讲清。练习时先识别英文题目中的 givens / assumptions / unknowns（已知条件/假设/待求量），最后尝试用简短英文写出结论。
 >
 
 ## 0. Chapter Overview｜先建立整章地图
@@ -148,7 +148,7 @@ dS/dG=e^(-G)(1-G)=0⇒G=1, S_max=1/e≈0.36788
 
 ![两种 ALOHA 的吞吐量曲线](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter4/page-016.webp)
 
-**手画曲线：**横轴 G、纵轴 S，两曲线从原点出发，纯 ALOHA 标峰值 (0.5,0.184)，时隙 ALOHA 标峰值 (1,0.368)，之后均随负载上升而下降。不要画成持续增加后水平饱和：重传会进一步放大冲突。
+<strong>手画曲线：</strong>横轴 G、纵轴 S，两曲线从原点出发，纯 ALOHA 标峰值 (0.5,0.184)，时隙 ALOHA 标峰值 (1,0.368)，之后均随负载上升而下降。不要画成持续增加后水平饱和：重传会进一步放大冲突。
 
 例：R=1 Mbps、L=1000 bit、G=0.5。先算 T_f=1 ms；纯 ALOHA 的 S=0.5e^(-1)=0.18394，成功帧率为 S/T_f=183.94 帧/s，成功比特率为 SR=183.94 kbps。这里将整帧都视为有效信息；若含首部，还要乘有效载荷比例。
 
@@ -311,7 +311,7 @@ A  <------  B  ···可互听···  C  ------>  D
        需另外确认 C 不干扰 A、B 不干扰 D
 ```
 
-**画题目的无线拓扑时：**画节点→画每个发射者的覆盖圆→记录“谁能听到谁”→标发送方向→检查接收端，而不是仅凭节点在纸上的远近判断。
+<strong>画题目的无线拓扑时：</strong>画节点→画每个发射者的覆盖圆→记录“谁能听到谁”→标发送方向→检查接收端，而不是仅凭节点在纸上的远近判断。
 
 ### 6.2 RTS / CTS 如何协商
 
@@ -351,7 +351,7 @@ RTS 仍可能冲突；握手只是减少长数据帧冲突的代价，不保证�
 |---|---|---|---|---|---|
 | 前半/后半电平 | H L | L H | L H | H L | L H |
 
-**画图步骤：**标 bit 边界和中点→填入上述半 bit 电平→连接相邻水平段→在电平变化处画竖线。中点一定跳变，边界是否跳变由相邻两半的电平决定。
+<strong>画图步骤：</strong>标 bit 边界和中点→填入上述半 bit 电平→连接相邻水平段→在电平变化处画竖线。中点一定跳变，边界是否跳变由相邻两半的电平决定。
 
 差分曼彻斯特：中点同样必跳；bit 起点有跳变代表 0，无跳变代表 1。先声明起始电平，逐 bit 决定边界，再在中点翻转。
 
@@ -445,7 +445,7 @@ k=min(i,10), r∈{0,1,…,2^k-1}, W=rT_slot
 
 ![经典以太网帧长与效率](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter4/page-061.webp)
 
-**补充近似式：**一些教学模型用 η≈1/(1+5a) 描述共享以太网效率趋势；系数取决于竞争假设，不能作为所有以太网的精确公式。记住 a=τ/T_f 越小通常越有利更重要。
+<strong>补充近似式：</strong>一些教学模型用 η≈1/(1+5a) 描述共享以太网效率趋势；系数取决于竞争假设，不能作为所有以太网的精确公式。记住 a=τ/T_f 越小通常越有利更重要。
 
 交换机内部通过背板连接端口。1→2 与 3→4 可以同时进行；1→2 与 3→2 则竞争同一出口，需要缓存，出口过载可能丢帧。
 
@@ -594,8 +594,8 @@ T=50+60+80+10+56+10+4000+10+56=4432μs
 
 设帧从端口 p 进入，源为 S，目的为 D：
 
-1. **Learn the source（先学源）：**更新 `S → p` 及时间信息。
-2. **Look up the destination（查目的）：**查 D 对应的端口。
+1. <strong>Learn the source（先学源）：</strong>更新 `S → p` 及时间信息。
+2. <strong>Look up the destination（查目的）：</strong>查 D 对应的端口。
 3. D 已知且端口等于 p：过滤，不再从其他口转发。
 4. D 已知且端口不同：仅从该口转发；D 未知：向同 VLAN 内除入端口外的所有可转发端口 Flooding（泛洪）。广播通常也按此范围泛洪。
 
@@ -981,4 +981,4 @@ C ─ B1:p3                 B2:p3 ─ G
 
 中文逻辑：题干的 exactly 是条件；先排除继续冲突的组合，再归一化。
 
-**图的标注建议：**时间轴写 Time，速率写 Link rate R，帧长写 Frame length L；波形标 Bit boundary / Mid-bit transition；无线圆标 Transmission range，箭头标 RTS / CTS / DATA / ACK；树搜索标 Collision / Success / Idle；网桥表列 Source MAC / Incoming port / Destination lookup / Output ports。
+<strong>图的标注建议：</strong>时间轴写 Time，速率写 Link rate R，帧长写 Frame length L；波形标 Bit boundary / Mid-bit transition；无线圆标 Transmission range，箭头标 RTS / CTS / DATA / ACK；树搜索标 Collision / Success / Idle；网桥表列 Source MAC / Incoming port / Destination lookup / Output ports。

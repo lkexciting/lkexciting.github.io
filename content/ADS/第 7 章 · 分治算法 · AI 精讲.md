@@ -7,7 +7,7 @@ aliases:
 # 第 7 章 · 分治算法 · AI 精讲
 
 > **课件来源**：`ADS07Divide Conquer_Stu.ppt`（17 页）
-> **本章主线**：**分（divide）→ 治（conquer，递归求解）→ 合（combine）** 三步走，得到递推式 $T(N)=aT(N/b)+f(N)$ → 以**最近点对（closest points）**为例说明「难点全在 combine」→ 系统讲解求解递推式的三种方法：**代换法（substitution）、递归树法（recursion tree）、主方法（master method）**。
+> **本章主线**：**分（divide）→ 治（conquer，递归求解）→ 合（combine）** 三步走，得到递推式 $T(N)=aT(N/b)+f(N)$ → 以<strong>最近点对（closest points）</strong>为例说明「难点全在 combine」→ 系统讲解求解递推式的三种方法：**代换法（substitution）、递归树法（recursion tree）、主方法（master method）**。
 
 ---
 
@@ -200,7 +200,7 @@ $$T(N)=\Theta(N\log N)$$
 | **Case 3** | $f(N)=\Omega\left(N^{\log_b a+\varepsilon}\right)$，且满足**正则条件（regularity condition）** $af(N/b)\le cf(N)$（某 $c<1$，$N$ 足够大） | $T(N)=\Theta\left(f(N)\right)$ | 根（合并）主导 |
 
 **使用要点**：
-1. **「谁大取谁」**：$f(N)$ 与 $N^{\log_b a}$ 中**较大者**决定 $T(N)$；
+1. <strong>「谁大取谁」</strong>：$f(N)$ 与 $N^{\log_b a}$ 中**较大者**决定 $T(N)$；
 2. 必须是**多项式级别的大**（strictly larger by a polynomial factor）—— 差一个 $\log$ 因子**不算** Case 1/3，而落入 Case 2 的变体或需要扩展形式；
 3. Case 3 的**正则条件**保证「根主导」能向整棵树传播（否则下层可能反超）。
 

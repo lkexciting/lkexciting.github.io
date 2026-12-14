@@ -100,7 +100,7 @@ aliases:
 
 ![Wireless LAN 与 Switched Ethernet](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter%201_ai/page-021.webp)
 
-**易错：**经典共享 Ethernet 和现代 Switched Ethernet 的接入条件不同；不能把所有 LAN 都想成“所有设备共享一根线、必然碰撞”。
+<strong>易错：</strong>经典共享 Ethernet 和现代 Switched Ethernet 的接入条件不同；不能把所有 LAN 都想成“所有设备共享一根线、必然碰撞”。
 
 ### 3.3 WAN 与 Communication subnet
 
@@ -113,7 +113,7 @@ aliases:
 
 ![WAN 连接分支机构](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter%201_ai/page-027.webp)
 
-**术语提醒：**这里的 Communication subnet 是通信基础设施，不是 IP addressing 中的 IP subnet。“Router 连接三条或更多线路”是典型示意，不是 Router 的必要定义。
+<strong>术语提醒：</strong>这里的 Communication subnet 是通信基础设施，不是 IP addressing 中的 IP subnet。“Router 连接三条或更多线路”是典型示意，不是 Router 的必要定义。
 
 WAN 中 End systems 和通信基础设施常由不同主体管理，也可连接整个 LAN。所有权差异是常见情况，不是 WAN 的严格定义条件。
 
@@ -143,7 +143,7 @@ WAN 中 End systems 和通信基础设施常由不同主体管理，也可连接
 
 ![Handover 前后](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter%201_ai/page-041.webp)
 
-**易错：**不要将 3G 的 RNC 机械套到 LTE 中；无线接入、核心网、移动性管理是不同层次的职责。
+<strong>易错：</strong>不要将 3G 的 RNC 机械套到 LTE 中；无线接入、核心网、移动性管理是不同层次的职责。
 
 ### 4.2 Wireless Networks（WiFi）
 
@@ -255,7 +255,7 @@ Berkeley Sockets 的示例流程：
 
 ![OSI 七层与中间 Router](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter%201_ai/page-063.webp)
 
-**注意：**职责表描述模型，不是所有协议都具备所有保证。Data Link Layer 不一定实现可靠重传，Transport Layer 也不一定保证可靠交付，UDP 就是例子。
+<strong>注意：</strong>职责表描述模型，不是所有协议都具备所有保证。Data Link Layer 不一定实现可靠重传，Transport Layer 也不一定保证可靠交付，UDP 就是例子。
 
 ### 6.2 TCP/IP Reference Model
 
@@ -348,11 +348,11 @@ Berkeley Sockets 的示例流程：
 
 ### 9.3 计算例题
 
-**Bit length：**R=10 Mbps，v=(2/3)c≈2×10⁸ m/s。
+<strong>Bit length：</strong>R=10 Mbps，v=(2/3)c≈2×10⁸ m/s。
 
 `ℓ=v/R=20 m`。
 
-**图像传输：**1024×768 pixels，每 pixel 3 bytes，无压缩。
+<strong>图像传输：</strong>1024×768 pixels，每 pixel 3 bytes，无压缩。
 
 `L=1024×768×3×8=18,874,368 bits`。
 
@@ -365,18 +365,18 @@ Berkeley Sockets 的示例流程：
 
 以上仅计算 Transmission delay，忽略 Headers、Propagation、Queueing 和 Processing。
 
-**Header overhead：**题目明确七层各添加 20 bytes，应用数据 1000 bytes。
+<strong>Header overhead：</strong>题目明确七层各添加 20 bytes，应用数据 1000 bytes。
 
 - Header 总计 140 B，线上总量 1140 B。
 - Header fraction=140/1140≈**12.28%**；140/1000=14% 是相对 Payload 的比率，是另一种分母。
 - 真实系统中 Physical Layer 不一定按该方式添加 20-byte Header；这里按题目的理想设定计算。
 
-**Retransmission 次数：**每次 Frame 损坏概率 p，尝试独立、ACK 不丢、无限重试。
+<strong>Retransmission 次数：</strong>每次 Frame 损坏概率 p，尝试独立、ACK 不丢、无限重试。
 
 - 总发送次数的期望：**E[N]=1/(1−p)**，包含首次发送。
 - 重传次数的期望：**E[N−1]=p/(1−p)**。
 
-**Bernie 运磁带：**3×7 GB，以十进制 GB 计，共 168 Gbits；速度 18 km/h=5 m/s。与 150 Mbps 的无额外开销链路比较：
+<strong>Bernie 运磁带：</strong>3×7 GB，以十进制 GB 计，共 168 Gbits；速度 18 km/h=5 m/s。与 150 Mbps 的无额外开销链路比较：
 
 - 同等传输时间=168×10⁹/(150×10⁶)=1120 s。
 - 同等距离=5×1120=**5600 m**；小于 5.6 km 时有效数据率更高，等于时持平。

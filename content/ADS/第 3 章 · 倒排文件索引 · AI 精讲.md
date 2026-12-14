@@ -131,7 +131,7 @@ $$\text{silver} \ \&\ \text{truck} = 1010\ \&\ 1011 = 1010$$
 
 **为什么要保留词频（times / frequency）？**
 1. **排序（ranking）**：词频是 TF（term frequency）的基础，用于相关性打分（如 TF-IDF、BM25）；
-2. **优化 AND 查询**：多个词的 AND 求交时，**从投递列表最短的（词频最低的）词开始**，先把结果集缩到最小，再与其他列表求交 —— 课件 Note：「AND 操作从最小频率的 term 开始求交，速度快」。这是一个典型的**查询优化（query optimization）**技巧，类似数据库选择率（selectivity）优化。
+2. **优化 AND 查询**：多个词的 AND 求交时，**从投递列表最短的（词频最低的）词开始**，先把结果集缩到最小，再与其他列表求交 —— 课件 Note：「AND 操作从最小频率的 term 开始求交，速度快」。这是一个典型的<strong>查询优化（query optimization）</strong>技巧，类似数据库选择率（selectivity）优化。
 
 ---
 
@@ -202,7 +202,7 @@ for ( i = 0; i < BlockCnt; i++ )
     Merge( InvertedIndex, BlockIndex[i] );
 ```
 
-**关键点（课件 Note）**：**写磁盘之前先把块内索引按 term 排序**，这样第 $k$ 轮归并只需顺序扫描、代价 $O(\text{总条目数})$，而不是反复随机查找。这与第 15 章**外排序（external sorting）**的思想完全一致：内存里的块 = 归并段的「run」。
+**关键点（课件 Note）**：**写磁盘之前先把块内索引按 term 排序**，这样第 $k$ 轮归并只需顺序扫描、代价 $O(\text{总条目数})$，而不是反复随机查找。这与第 15 章<strong>外排序（external sorting）</strong>的思想完全一致：内存里的块 = 归并段的「run」。
 
 **复杂度**：设总投递条目数 $T$、内存可容纳 $B$ 条，则块数 $\approx T/B$，归并 $k$ 路的总 I/O 为 $O\!\left(\frac{T}{B}\log_{k}\frac{T}{B}\right)$ 量级 —— 这就是「分块 + 多路归并」的经典代价。
 
@@ -240,7 +240,7 @@ Web 规模下索引必须分布在多台机器上，每个结点只保存**整�
 
 **标准解法：主索引 + 辅助索引（main index + auxiliary index）**
 
-- **主索引**：大的、**不可变（immutable）**的索引，存在磁盘上；
+- **主索引**：大的、<strong>不可变（immutable）</strong>的索引，存在磁盘上；
 - **辅助索引**：小的、内存中的索引，存放**新到的文档**；
 - 查询时**同时查两者并合并结果**；
 - 当辅助索引足够大（或定期）→ **与主索引合并（re-index / merge）**，生成新的主索引。
@@ -257,7 +257,7 @@ Web 规模下索引必须分布在多台机器上，每个结点只保存**整�
 
 **动机**：投递列表极长（"the" 在 Web 上可达 $10^9$ 级），必须压缩才能放进内存/减少磁盘 I/O。
 
-**存储词表本身**：把词按字典序排列后存成**前缀共享（front coding / prefix sharing）**的形式，只存与上一个词的公共前缀长度 + 后缀：
+**存储词表本身**：把词按字典序排列后存成<strong>前缀共享（front coding / prefix sharing）</strong>的形式，只存与上一个词的公共前缀长度 + 后缀：
 
 ```
 arrive / damaged / deliver / fire / gold / shipment / silver / truck
@@ -301,7 +301,7 @@ arrive / damaged / deliver / fire / gold / shipment / silver / truck
 | **用户满意度（user happiness）** | 最终目标，但难量化 |
 
 **评价分两层**：
-- **数据检索（data retrieval）性能**：正确性确立之后，看**响应时间（response time）**与**索引空间（index space）**；
+- **数据检索（data retrieval）性能**：正确性确立之后，看<strong>响应时间（response time）</strong>与**索引空间（index space）**；
 - **信息检索（information retrieval）性能**：额外看「**答案集合的相关性（relevance）**」。
 
 ### 9.1 相关性评价需要三要素
@@ -333,9 +333,9 @@ $$\boxed{P\ (\text{precision, 查准率}) = \frac{RR}{RR+IR}} \qquad \boxed{R\ (
 
 ## 10. 易错点与考点清单
 
-1. **倒排（inverted）**的含义是「词 → 文档」，与正向索引（forward index，文档 → 词）相对。
+1. <strong>倒排（inverted）</strong>的含义是「词 → 文档」，与正向索引（forward index，文档 → 词）相对。
 2. **关联矩阵**的问题不是「不精确」而是**太稀疏、空间爆炸**；倒排索引 = 只存非零项。
-3. **词频（times）**的两个用途：**排序打分** 与 **AND 求交时先取最短投递列表**。
+3. <strong>词频（times）</strong>的两个用途：**排序打分** 与 **AND 求交时先取最短投递列表**。
 4. 投递列表若要**高亮/短语查询**，必须存**位置（position）**，只存 docID 不够。
 5. **停用词**去掉的是「无区分度」的词，**词干化**合并的是「同词根的屈折形式」——两者目的不同：前者省空间、后者提召回。
 6. 内存不足时的关键优化是**写盘前先排序**，否则归并不会更快（与第 15 章外排序呼应）。

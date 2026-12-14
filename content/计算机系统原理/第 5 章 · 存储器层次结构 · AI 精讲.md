@@ -7,7 +7,7 @@ aliases:
 # 第 5 章 · 存储器层次结构 · AI 精讲
 
 > 教材：Computer Organization and Design — RISC-V Edition, Chapter 5
-> 本讲目标：用**局部性原理（principle of locality）**把"又大又快"这个矛盾变成现实。掌握 Cache 的四种映射方式、三种缺失、两类写策略、AMAT 计算，以及虚拟存储（页表、TLB、缺页）的完整机制。
+> 本讲目标：用<strong>局部性原理（principle of locality）</strong>把"又大又快"这个矛盾变成现实。掌握 Cache 的四种映射方式、三种缺失、两类写策略、AMAT 计算，以及虚拟存储（页表、TLB、缺页）的完整机制。
 
 ---
 
@@ -1264,7 +1264,7 @@ for (j=0;j<n;j++) for (i=0;i<n;i++) sum += a[i][j];  // 坏：列优先，大跨
 
 ### 陷阱 4：用 AMAT 评估乱序处理器
 
-- AMAT **忽略了"非阻塞访问"**的效果（乱序 CPU 在缺失期间继续执行）
+- AMAT <strong>忽略了"非阻塞访问"</strong>的效果（乱序 CPU 在缺失期间继续执行）
 - 应改用**仿真**评估
 
 ### 陷阱 5：用段（segment）扩展地址范围

@@ -124,7 +124,7 @@ PHY 主要处理 Signal、Symbol、Bit，不负责 IP Routing 或应用语义；
 
 卫星可看作空中的 Relay。**Transponder** 接收 Uplink 信号，经过处理或放大，再在 Downlink 发出；上、下行常用不同频率以减少相互干扰。
 
-**Kepler 关系：**Orbital period `T ∝ r^(3/2)`，r 是距地心的轨道半径，不是直接用离地高度代替。
+<strong>Kepler 关系：</strong>Orbital period `T ∝ r^(3/2)`，r 是距地心的轨道半径，不是直接用离地高度代替。
 
 ### 4.2 GEO、MEO、LEO
 
@@ -136,7 +136,7 @@ PHY 主要处理 Signal、Symbol、Bit，不负责 IP Routing 或应用语义；
 
 ![卫星轨道、覆盖和 Delay](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter%202_ai/page-032.webp)
 
-**易错：**Geosynchronous 不必然 Geostationary；后者还要求适当轨道形状、倾角和运动方向。Latency 不能只由“低轨”两个字确定，还要计入地面路由与处理。
+<strong>易错：</strong>Geosynchronous 不必然 Geostationary；后者还要求适当轨道形状、倾角和运动方向。Latency 不能只由“低轨”两个字确定，还要计入地面路由与处理。
 
 ### 4.3 VSAT 与 LEO 示例
 
@@ -208,7 +208,7 @@ PHY 主要处理 Signal、Symbol、Bit，不负责 IP Routing 或应用语义；
 
 `R_b ≤ min[2H log₂M, H log₂(1+S/N)]`。
 
-**特别提醒：**对实际 Passband QAM，Bandpass bandwidth、Pulse shaping 和 Symbol rate 的关系必须按题目定义。有些模型使用 `H_passband≈(1+α)R_s`，不能把实基带的 `R_s≤2H` 无条件搬到任意无线 Channel。本笔记的 Quiz 使用自己的 Nyquist 约定计算。
+<strong>特别提醒：</strong>对实际 Passband QAM，Bandpass bandwidth、Pulse shaping 和 Symbol rate 的关系必须按题目定义。有些模型使用 `H_passband≈(1+α)R_s`，不能把实基带的 `R_s≤2H` 无条件搬到任意无线 Channel。本笔记的 Quiz 使用自己的 Nyquist 约定计算。
 
 ## 6. Digital Modulation
 
@@ -413,7 +413,7 @@ V.32 示例：2400 baud，每 Symbol 4 个有效 data bits 加 1 个 coding redu
 
 ![Setup、Propagation、Store-and-forward 与 Queueing](%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/pictures/Chapter%202_ai/page-099.webp)
 
-**易错：**Packet switching 也包括 Virtual-circuit 等形态，不能把所有 Packet networks 都说成“无连接、每帧不同路径”。“按分钟/按 Packet 计费”“Switch crash 是否 fatal”等是历史比较，不是技术定义。
+<strong>易错：</strong>Packet switching 也包括 Virtual-circuit 等形态，不能把所有 Packet networks 都说成“无连接、每帧不同路径”。“按分钟/按 Packet 计费”“Switch crash 是否 fatal”等是历史比较，不是技术定义。
 
 ## 9. Cellular Networks
 

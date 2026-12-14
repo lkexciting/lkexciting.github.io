@@ -7,7 +7,7 @@ aliases:
 # 第 6 章 · 回溯算法 · AI 精讲
 
 > **课件来源**：`ADS06Backtracking_Stu.ppt`（19 页）
-> **本章主线**：暴力枚举「列出所有候选答案并逐个检验」在候选太多时不可行 → **回溯（backtracking）** 用「**部分解（partial solution）+ 剪枝（pruning）**」系统性地跳过大量候选，且**只要运行到终止就保证找到答案** → 用**博弈树（game tree）+ DFS** 实现 → 最后推广到**极小极大（Minimax）**与 **$\alpha$-$\beta$ 剪枝（alpha-beta pruning）**，这正是 AlphaGo 一类博弈程序的基础。
+> **本章主线**：暴力枚举「列出所有候选答案并逐个检验」在候选太多时不可行 → **回溯（backtracking）** 用「**部分解（partial solution）+ 剪枝（pruning）**」系统性地跳过大量候选，且**只要运行到终止就保证找到答案** → 用**博弈树（game tree）+ DFS** 实现 → 最后推广到<strong>极小极大（Minimax）</strong>与 **$\alpha$-$\beta$ 剪枝（alpha-beta pruning）**，这正是 AlphaGo 一类博弈程序的基础。
 
 ---
 
@@ -17,7 +17,7 @@ aliases:
 |---|---|
 | 解空间（solution space） | 所有候选解的集合，通常是一棵**隐式树**（game tree / state space tree） |
 | 部分解 | $(x_1, \dots, x_i)$，$x_k \in S_k$ |
-| 剪枝（pruning） | 用**约束函数（constraint / bounding function）**判断部分解是否值得扩展 |
+| 剪枝（pruning） | 用<strong>约束函数（constraint / bounding function）</strong>判断部分解是否值得扩展 |
 | 搜索方式 | **深度优先搜索（DFS）**，即后序遍历博弈树 |
 | 典型问题 | 八皇后、四皇后、Turnpike 重构、井字棋（Tic-tac-toe） |
 | 复杂度 | **无法用 $N$ 简单刻画**（取决于剪枝掉的结点数），这是回溯分析的最大困难 |
@@ -64,7 +64,7 @@ aliases:
 ## 2. 八皇后问题（Eight Queens）
 
 **问题**：在 $8\times 8$ 棋盘上放 8 个皇后，使任意两个都不互相攻击。
-**攻击（attack）的定义**：两个皇后在**同一行、同一列、同一对角线或反对角线（antidiagonal）**上。
+**攻击（attack）的定义**：两个皇后在<strong>同一行、同一列、同一对角线或反对角线（antidiagonal）</strong>上。
 
 **建模**：
 - $Q_i$ := 第 $i$ 行的皇后；$x_i$ := 该皇后所在的列号；
@@ -125,7 +125,7 @@ aliases:
 - **方案 1**：$x_{\text{right}} = D_{\max}$（放在右端）；
 - **方案 2**：$x_{\text{left}} = x_N - D_{\max}$（放在左端）。
 
-对每种方案，**检验可行性（pruning）**：新点到所有已确定点的距离必须都**在 $D$ 中**；然后把用掉的距离从 $D$ 中删除，递归；失败则**恢复（undo）**删除过的距离。
+对每种方案，**检验可行性（pruning）**：新点到所有已确定点的距离必须都**在 $D$ 中**；然后把用掉的距离从 $D$ 中删除，递归；失败则<strong>恢复（undo）</strong>删除过的距离。
 
 课件示例的搜索过程：
 - $D_{\max}=10$ → 试 $x_6=10$（必然成立）；
@@ -225,7 +225,7 @@ bool Backtracking( int i )
 
 **规模**：
 - 棋盘布局（board layouts）共 $3^9 = 19{,}683$ 种（每格 X / O / 空）；
-- 不同的**对局序列（games）**共 $9! = 362{,}880$ 种。
+- 不同的<strong>对局序列（games）</strong>共 $9! = 362{,}880$ 种。
 
 对计算机来说状态空间很小，**可以完全搜索（exhaustive search）**，因此井字棋是**已解游戏（solved game）**：双方最优策略下必为平局。
 

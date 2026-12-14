@@ -242,7 +242,7 @@ $$\boxed{P=\{\,L\subseteq\{0,1\}^* : \text{存在多项式时间算法 } A \text
 
 $$L\in NP \iff \exists \text{ 多项式时间双参数算法 } A,\ \exists \text{ 常数 } c,\ L=\{\,x : \exists y,\ |y|=O(|x|^c),\ A(x,y)=1\,\}$$
 
-即 **「证书长度多项式 + 验证多项式」**。
+即 <strong>「证书长度多项式 + 验证多项式」</strong>。
 
 ### 4.6 co-NP 与四种可能的世界
 

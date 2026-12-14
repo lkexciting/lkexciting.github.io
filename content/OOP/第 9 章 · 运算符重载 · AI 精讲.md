@@ -379,7 +379,7 @@ T& T::operator=(const T& rhs) {
 }
 ```
 
-课件特别标注：**"This checks address, not value (`*this != rhs`)"** —— 比较的是**地址**，不是内容。因为内容相等时跳过赋值也可能是错的（比如内部有指针，虽然值相等但指向不同内存）。
+课件特别标注：**"This checks address, not value (`*this != rhs`)"<strong> —— 比较的是</strong>地址**，不是内容。因为内容相等时跳过赋值也可能是错的（比如内部有指针，虽然值相等但指向不同内存）。
 
 **为什么自赋值危险？** 典型的深拷贝赋值会先 `delete` 旧内存再 `new`：
 
