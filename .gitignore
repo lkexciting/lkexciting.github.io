@@ -12,3 +12,8 @@ replit.nix
 
 .npm-cache/
 .local-tools/
+
+# 本地工作目录（不随网站发布）
+.draft/
+.workbuddy/
+*.miora

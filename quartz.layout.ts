@@ -7,7 +7,10 @@ export const sharedPageComponents: SharedLayout = {
   header: [],
   afterBody: [Component.RelatedNotes(), Component.StudyGuide(), Component.PrevNext()],
   footer: Component.Footer({
-    links: { GitHub: "https://github.com/lkexciting" },
+    links: {
+      GitHub: "https://github.com/lkexciting",
+      "素材来源与授权": "/关于/素材来源与授权",
+    },
   }),
 }
 

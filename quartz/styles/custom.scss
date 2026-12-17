@@ -1,78 +1,77 @@
 @use "./base.scss";
 
-/* ============================================================
-   Arknights Theme v5 · 明日方舟集成战略「素材拼接版」
-   浅色: 界园 (IS#8 歲の界園志異) — 竹枝+印章 SVG 横幅
-   深色: 黑流树海 (IS#9 沉淪者の黑流樹海) — 官方壁纸拆层拼接
-   布局红线: 不碰 .page / #quartz-body / .sidebar / .center
-   ============================================================ */
+/**
+ * Arknights · Integrated Strategies themed skin
+ * - 浅色：岁的界园志异 / 界园
+ * - 深色：沉沦者的黑流树海 / 黑流树海
+ * 素材与授权见 /static/arknights-theme/SOURCES.md
+ */
 
-/* ---------- 字体 ---------- */
-body {
-  --bodyFont: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
-  --headerFont: var(--bodyFont) !important;
-  background-color: var(--light) !important;
-  color: var(--dark);
+/* ------------------------------------------------------------------ */
+/* 主题变量                                                            */
+/* ------------------------------------------------------------------ */
+:root {
+  --ak-banner-height: 420px;
+  --ak-rule-width: 220px;
 }
 
-/* ---------- 主题变量（!important 压 Quartz 默认） ---------- */
-:root, html:root, html:root[saved-theme="light"] {
-  --light: #faf6ee !important;
-  --lightgray: #d8cdae !important;
-  --gray: #b8ab8a !important;
-  --darkgray: #6a6258 !important;
-  --dark: #2c2925 !important;
-  --secondary: #c2942e !important;
-  --tertiary: #a07a24 !important;
-  --highlight: #e8dcc0 !important;
-  --textHighlight: #d4b46a88 !important;
-  --selection-bg: rgba(194, 148, 46, 0.55);
-  --hl-bg: rgba(194, 148, 46, 0.22);
-  --a-hover-bg: rgba(232, 220, 192, 0.9);
-}
-:root[saved-theme="dark"], html:root[saved-theme="dark"] {
-  --light: #111319 !important;
-  --lightgray: #2d3139 !important;
-  --gray: #44484f !important;
-  --darkgray: #949a90 !important;
-  --dark: #e8e2d5 !important;
-  --secondary: #d4a574 !important;
-  --tertiary: #e8c088 !important;
-  --highlight: #2a2d36 !important;
-  --textHighlight: #d4a57488 !important;
-  --selection-bg: rgba(212, 165, 116, 0.55);
-  --hl-bg: rgba(212, 165, 116, 0.22);
-  --a-hover-bg: rgba(212, 165, 116, 0.18);
-}
-
-/* ============================================================
-   界园 (浅色) — 背景纹理 + 拼接横幅
-   ============================================================ */
 :root:not([saved-theme="dark"]) {
+  --light: #faf6ee;
+  --lightgray: #e5ddcc;
+  --gray: #a99e88;
+  --darkgray: #524e45;
+  --dark: #27251f;
+  --secondary: #a67c26;
+  --tertiary: #8a6a2a;
+  --highlight: #eee4cf;
+  --textHighlight: #f0d98a88;
+  --selection-bg: rgba(166, 124, 38, 0.28);
+  --hl-bg: rgba(166, 124, 38, 0.16);
+  --a-hover-bg: rgba(166, 124, 38, 0.14);
+  --ak-rule: url("/static/arknights-theme/shared/section-rule-jieyuan.svg");
+  --ak-mark: url("/static/arknights-theme/jieyuan/title-mark.svg");
+  --ak-card-mark: url("/static/arknights-theme/jieyuan/card-mark.svg");
+  --ak-wash: url("/static/arknights-theme/jieyuan/style-wash.svg");
+}
 
+:root[saved-theme="dark"] {
+  --light: #111319;
+  --lightgray: #2d3139;
+  --gray: #555b64;
+  --darkgray: #9aa09a;
+  --dark: #ece5d7;
+  --secondary: #d4a574;
+  --tertiary: #c99562;
+  --highlight: #262a33;
+  --textHighlight: #d4a57488;
+  --selection-bg: rgba(212, 165, 116, 0.3);
+  --hl-bg: rgba(212, 165, 116, 0.16);
+  --a-hover-bg: rgba(212, 165, 116, 0.15);
+  --ak-rule: url("/static/arknights-theme/shared/section-rule-heiliu.svg");
+  --ak-mark: url("/static/arknights-theme/heiliu/title-mark.svg");
+  --ak-card-mark: url("/static/arknights-theme/heiliu/card-mark.svg");
+  --ak-wash: url("/static/arknights-theme/heiliu/style-wash.svg");
+}
+
+body {
+  font-family: "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* 界园 · 浅色主题                                                     */
+/* ------------------------------------------------------------------ */
+:root:not([saved-theme="dark"]) {
   body {
+    background-color: #faf6ee;
     background-image:
-      url("/static/arknights-theme/garden-texture.svg"),
-      linear-gradient(135deg, #faf6ee 0%, #f5eddf 55%, #faf6ee 100%) !important;
-    background-size: 120px 120px, 100% 100% !important;
-    background-attachment: fixed !important;
-  }
-
-  /* 顶部拼接横幅: 暖色底 → 竹枝印章 → 底部融入纸色 */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 340px;
-    pointer-events: none;
-    z-index: -1;
-    background-image:
-      linear-gradient(180deg, rgba(250, 246, 238, 0) 42%, rgba(250, 246, 238, 0.85) 78%, #faf6ee 100%),
-      url("/static/arknights-theme/jieyuan-banner.svg"),
-      linear-gradient(180deg, #e9dcc0 0%, rgba(233, 220, 192, 0.45) 45%, rgba(250, 246, 238, 0) 100%);
-    background-repeat: no-repeat, no-repeat, no-repeat;
-    background-position: 0 0, right -30px top 0, 0 0;
-    background-size: 100% 100%, 540px auto, 100% 100%;
+      linear-gradient(180deg, rgba(250, 246, 238, 0.62) 0%, rgba(250, 246, 238, 0.72) 40%, rgba(250, 246, 238, 0.93) 100%),
+      url("/static/arknights-theme/jieyuan/scenery-jieyuan.webp"),
+      url("/static/arknights-theme/shared/paper-texture.svg");
+    background-size: 100% 100%, cover, 120px 120px;
+    background-position: center, center, top left;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-attachment: fixed;
   }
 
   body::after {
@@ -81,14 +80,26 @@ body {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background: radial-gradient(ellipse at center, transparent 62%, rgba(154, 120, 54, 0.14) 100%);
+    background: radial-gradient(ellipse at 50% 20%, transparent 58%, rgba(126, 96, 42, 0.13) 100%);
   }
 
-  /* 浅色卡片: 界园双角括号装饰 */
-  article .course-card {
-    border-radius: 0;
-    background: rgba(255, 253, 247, 0.88);
+  .page-title::before {
+    width: 62px;
+    height: 18px;
+    margin-right: 0.5rem;
+    background: var(--ak-mark) center / contain no-repeat;
   }
+
+  article .course-card {
+    background-color: rgba(255, 253, 247, 0.96);
+    background-image:
+      url("/static/arknights-theme/shared/paper-texture.svg"),
+      var(--ak-card-mark);
+    background-repeat: repeat, no-repeat;
+    background-position: top left, right 10px bottom 8px;
+    background-size: 120px 120px, 84px auto;
+  }
+
   article .course-card::before,
   article .course-card::after {
     content: "";
@@ -98,40 +109,25 @@ body {
     border-color: var(--secondary);
   }
   article .course-card::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
-  article .course-card::after  { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+  article .course-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
 
-  pre { box-shadow: 2px 2px 0 rgba(194, 148, 46, 0.3); }
+  pre { box-shadow: 2px 2px 0 rgba(166, 124, 38, 0.28); }
 }
 
-/* ============================================================
-   黑流树海 (深色) — 壁纸拆层: HUD 文字 / 压暗渐变 / 图像
-   ============================================================ */
+/* ------------------------------------------------------------------ */
+/* 黑流树海 · 深色主题                                                 */
+/* ------------------------------------------------------------------ */
 :root[saved-theme="dark"] {
-
   body {
+    background-color: #111319;
     background-image:
-      url("/static/arknights-theme/tree-texture.svg"),
-      linear-gradient(180deg, #0d0f14 0%, #111319 50%, #0d0f14 100%) !important;
-    background-size: 200px 200px, 100% 100% !important;
-    background-attachment: fixed !important;
-  }
-
-  /* 顶部拼接横幅: HUD 文字 + 压暗渐变 + 官方壁纸, 底部融入深色 */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: 380px;
-    pointer-events: none;
-    z-index: -1;
-    background-image:
-      linear-gradient(180deg, rgba(17, 19, 25, 0) 30%, rgba(17, 19, 25, 0.6) 62%, #111319 100%),
-      url("/static/arknights-theme/heiliu-hud.svg"),
-      linear-gradient(90deg, rgba(13, 15, 20, 0.15) 0%, rgba(13, 15, 20, 0.45) 55%, rgba(13, 15, 20, 0.8) 100%),
-      url("/static/arknights-theme/dark-heiliushuhai.png");
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
-    background-position: 0 0, right 2.5vw top 26px, 0 0, center 30%;
-    background-size: 100% 100%, 150px auto, 100% 100%, cover;
+      linear-gradient(180deg, rgba(17, 19, 25, 0.55) 0%, rgba(17, 19, 25, 0.68) 40%, rgba(17, 19, 25, 0.9) 100%),
+      url("/static/arknights-theme/heiliu/scenery-heiliu.webp"),
+      url("/static/arknights-theme/shared/forest-texture.svg");
+    background-size: 100% 100%, cover, 200px 200px;
+    background-position: center, center, top left;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-attachment: fixed;
   }
 
   body::after {
@@ -140,71 +136,111 @@ body {
     inset: 0;
     pointer-events: none;
     z-index: -1;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+    background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.5) 100%);
+    opacity: 0.85;
   }
 
-  /* 卡片: 方舟式切角 */
+  .page-title::before {
+    width: 62px;
+    height: 18px;
+    margin-right: 0.5rem;
+    background: var(--ak-mark) center / contain no-repeat;
+  }
+
   article .course-card {
     border-radius: 0;
-    background: rgba(26, 29, 36, 0.82);
+    background-color: rgba(26, 29, 36, 0.94);
+    background-image:
+      url("/static/arknights-theme/shared/forest-texture.svg"),
+      var(--ak-card-mark);
+    background-repeat: repeat, no-repeat;
+    background-position: top left, right 10px bottom 8px;
+    background-size: 200px 200px, 84px auto;
     clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   }
-  article .course-card:hover { background: rgba(26, 29, 36, 0.95); }
+  article .course-card:hover { background-color: rgba(32, 36, 44, 0.97); }
 
-  /* 代码块: 切角 + 琥珀描边 */
   pre {
+    border-radius: 0;
     clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-    box-shadow: 0 0 0 1px rgba(212, 165, 116, 0.14);
+    box-shadow: 0 0 0 1px rgba(212, 165, 116, 0.16);
   }
 
   blockquote { background: rgba(212, 165, 116, 0.08) !important; }
 }
 
-/* ============================================================
-   共享排版装饰
-   ============================================================ */
-.page-title { font-size: 1.6rem; letter-spacing: -.04em; }
+/* ------------------------------------------------------------------ */
+/* 共享排版与装饰                                                      */
+/* ------------------------------------------------------------------ */
+/* 侧栏毛玻璃底板，保证整页背景上的文字可读 */
+.left > .sidebar,
+.right {
+  height: auto;
+  max-height: calc(100vh - 2.4rem);
+  margin: 1.2rem 0.6rem;
+  padding: 1.4rem 1.6rem 1.8rem;
+  overflow-y: auto;
+  gap: 1.5rem;
+  background: rgba(250, 246, 238, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: 0 2px 18px rgba(96, 74, 30, 0.12);
+}
+:root[saved-theme="dark"] {
+  .left > .sidebar,
+  .right {
+    background: rgba(20, 23, 30, 0.76);
+    box-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+}
+/* 面板内文字与边线保持呼吸感 */
+.left .sidebar li,
+.right li { padding-block: 0.18rem; }
+.left .sidebar .section > div,
+.right .section { margin-block: 0.35rem; }
+.right .explorer ul li { padding-block: 0.12rem; }
+
+.page-title { font-size: 1.6rem; letter-spacing: -0.04em; }
 .page-title::before {
-  content: "◆";
+  content: "";
   display: inline-block;
-  margin-right: .55rem;
-  color: var(--secondary);
-  font-size: .7em;
+  vertical-align: middle;
 }
 
 article { font-size: 16px; line-height: 1.9; }
-article h1 { font-size: 1.9rem; letter-spacing: -.03em; font-weight: 700; margin-bottom: .8rem; }
+article h1 { font-size: 1.9rem; letter-spacing: -0.03em; font-weight: 700; margin-bottom: 0.8rem; }
 article h2 {
   font-size: 1.5rem;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
   font-weight: 700;
   margin-top: 2.8rem;
-  padding-bottom: .55rem;
-  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--lightgray);
   position: relative;
 }
 article h2::after {
   content: "";
   position: absolute;
-  bottom: -5px;
+  bottom: -9px;
   left: 0;
-  width: 28px;
-  height: 2px;
-  background: var(--secondary);
+  width: var(--ak-rule-width);
+  height: 12px;
+  background: var(--ak-rule) left center / contain no-repeat;
 }
-article h3 { font-size: 1.2rem; letter-spacing: -.02em; font-weight: 600; margin-top: 1.8rem; }
+article h3 { font-size: 1.2rem; letter-spacing: -0.02em; font-weight: 600; margin-top: 1.8rem; }
 article h4 { font-size: 1.05rem; font-weight: 600; }
 
 .eyebrow {
-  font-size: .68rem;
-  letter-spacing: .18em;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   color: var(--tertiary);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
-/* ---------- 首页花园 ---------- */
-.garden-intro { padding: 1.4rem 0 .6rem; }
+/* 首页花园 */
+.garden-intro { padding: 1.4rem 0 0.6rem; }
 .garden-lead { font-size: 1.4rem; color: var(--dark); line-height: 1.65; }
 .garden-intro > p:not(.garden-lead) { color: var(--darkgray); }
 .garden-stats {
@@ -216,13 +252,13 @@ article h4 { font-size: 1.05rem; font-weight: 600; }
   padding: 1.2rem 0;
   border-top: 1px solid var(--lightgray);
   border-bottom: 1px solid var(--lightgray);
-  font-size: .8rem;
+  font-size: 0.8rem;
   color: var(--darkgray);
 }
 .garden-stats strong {
   font-size: 1.4rem;
   color: var(--secondary);
-  margin-right: .35rem;
+  margin-right: 0.35rem;
   font-weight: 700;
 }
 .growing::before {
@@ -232,24 +268,33 @@ article h4 { font-size: 1.05rem; font-weight: 600; }
   height: 8px;
   background: var(--secondary);
   border-radius: 50%;
-  margin-right: .55rem;
+  margin-right: 0.55rem;
   box-shadow: 0 0 8px var(--secondary);
 }
 
-/* ---------- 课程卡片 ---------- */
+/* 课程卡片 */
 .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.course-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.6rem 1.15rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.course-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12); }
 .course-card .course-label {
-  font-size: .6rem;
-  letter-spacing: .16em;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
   color: var(--tertiary);
   font-weight: 700;
   text-transform: uppercase;
 }
-.course-card h3 { margin: .8rem 0 .4rem; font-size: 1.13rem; color: var(--dark); font-weight: 700; }
-.course-card p { font-size: .83rem; line-height: 1.7; margin: 0 0 1.2rem; color: var(--darkgray); }
+.course-card h3 { margin: 0.8rem 0 0.4rem; font-size: 1.13rem; color: var(--dark); font-weight: 700; }
+.course-card p { font-size: 0.83rem; line-height: 1.7; margin: 0 0 1.2rem; color: var(--darkgray); }
 .course-count {
   margin-top: auto;
-  font-size: .72rem;
+  font-size: 0.72rem;
   color: var(--secondary);
   display: flex;
   justify-content: space-between;
@@ -257,10 +302,10 @@ article h4 { font-size: 1.05rem; font-weight: 600; }
 }
 .course-card .external-icon { display: none; }
 .course-card h3 a.internal { background: transparent; padding: 0; }
-.course-card h3 a.internal:not([role="anchor"])::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
-.course-card h3 a[role='anchor'] { display: none; }
+.course-card h3 a.internal:not([role="anchor"])::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.course-card h3 a[role="anchor"] { display: none; }
 
-/* ---------- 代码/引用/图片/页脚 ---------- */
+/* 代码 / 引用 / 图片 / 页脚 */
 pre { border-radius: 6px; border: 1px solid var(--lightgray); }
 code { border-radius: 4px; }
 blockquote {
@@ -271,57 +316,58 @@ blockquote {
 article img { border-radius: 6px; border: 1px solid var(--lightgray); }
 footer { border-top: 1px solid var(--lightgray); padding-top: 1rem; color: var(--darkgray); }
 
-/* ---------- 链接 ---------- */
-a { transition: color .18s ease; }
+/* 链接 */
+a { transition: color 0.18s ease; }
 a.internal { background-color: var(--highlight); border-radius: 4px; }
 a.internal:hover { background-color: var(--a-hover-bg); }
 
-/* ---------- teach-entry 导航 ---------- */
-.teach-entry { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.2rem 0 1.6rem; }
+/* 按钮：方舟式箭头素材 */
+.search > .search-button,
+.teach-entry a {
+  background-image: url("/static/arknights-theme/shared/chevron.svg");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 13px 13px;
+}
+.search > .search-button { padding-right: 1.85rem; }
 .teach-entry a {
   display: inline-block;
-  padding: .55rem 1.1rem;
+  padding: 0.55rem 2rem 0.55rem 1.1rem;
   border: 1px solid var(--lightgray);
   border-radius: 6px;
-  font-size: .85rem;
+  font-size: 0.85rem;
   color: var(--dark);
   text-decoration: none;
-  transition: border-color .2s, background .2s, color .2s;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
 }
 .teach-entry a:hover {
   border-color: var(--secondary);
-  background: var(--highlight);
+  background-color: var(--highlight);
   color: var(--secondary);
 }
 
-/* ---------- 高亮 & 选中 ---------- */
+/* 高亮与选中 */
 .text-highlight {
   background-color: var(--hl-bg);
   color: var(--dark);
-  padding: .05rem .2rem;
+  padding: 0.05rem 0.2rem;
   border-radius: 3px;
 }
-::selection {
-  background: var(--selection-bg);
-  color: var(--light);
-}
+::selection { background: var(--selection-bg); color: var(--dark); }
 
-/* ---------- TOC 激活项 ---------- */
+/* TOC 激活项 */
 .toc .active {
   color: var(--secondary) !important;
   border-left: 2px solid var(--secondary);
-  padding-left: .35rem;
+  padding-left: 0.35rem;
 }
 
-/* ---------- 移动端 ---------- */
+/* 移动端 */
 @media (max-width: 600px) {
+  :root { --ak-banner-height: 250px; --ak-rule-width: 160px; }
   .course-grid { grid-template-columns: 1fr; }
   .garden-stats { gap: 1rem; }
   article { font-size: 15px; }
   body { background-attachment: scroll !important; }
-  :root:not([saved-theme="dark"]) body::before {
-    height: 220px;
-    background-size: 100% 100%, 320px auto, 100% 100%;
-  }
-  :root[saved-theme="dark"] body::before { height: 240px; }
+  .page-title::before { width: 46px; height: 14px; }
 }

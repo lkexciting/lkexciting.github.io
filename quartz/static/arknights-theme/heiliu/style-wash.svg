@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#111319"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.68" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#4d7768" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#deep)"/>
+  <rect width="1600" height="500" fill="url(#glow)"/>
+  <g stroke="#5f8a7a" stroke-width="1" opacity="0.13">
+    <path d="M0 100h1600M0 200h1600M0 300h1600M0 400h1600"/>
+    <path d="M200 0v500M500 0v500M800 0v500M1100 0v500M1400 0v500"/>
+  </g>
+  <g fill="#0a0d12" opacity="0.82">
+    <path d="M0 500V260l90-70 70 90 90-140 110 170 100-110 120 150 90-90 130 130 100-160 120 170 110-120 140 140 100-90 130 120V500Z"/>
+  </g>
+  <g fill="none" stroke="#7ba38e" stroke-width="2" opacity="0.28">
+    <path d="M240 500v-180M240 380l-46-46M240 340l52-52M1180 500V300M1180 390l-54-54M1180 350l48-48M1440 500V360"/>
+  </g>
+  <g fill="#d4a574" opacity="0.5">
+    <circle cx="240" cy="270" r="3"/><circle cx="1180" cy="250" r="3"/>
+    <circle cx="1440" cy="310" r="3"/><circle cx="620" cy="210" r="2"/>
+  </g>
+  <g fill="none" stroke="#d4a574" stroke-width="1.5" opacity="0.22">
+    <path d="M80 110h60v40h-60zM1360 90h70v46h-70z"/>
+    <path d="M80 130h60M1360 112h70"/>
+  </g>
+</svg>

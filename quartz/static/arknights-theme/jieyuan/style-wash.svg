@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4ead7"/>
+      <stop offset="1" stop-color="#faf6ee"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#faf6ee" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#faf6ee" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#faf6ee" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#sky)"/>
+  <circle cx="1120" cy="150" r="96" fill="#d9b877" opacity="0.18"/>
+  <circle cx="1120" cy="150" r="72" fill="none" stroke="#b98c3c" stroke-width="2" opacity="0.22"/>
+  <path d="M0 330 Q180 250 320 310 T640 290 T980 320 T1300 280 T1600 320 V500 H0Z" fill="#c8bda4" opacity="0.22"/>
+  <path d="M0 385 Q220 310 430 360 T840 340 T1220 370 T1600 330 V500 H0Z" fill="#a99a7d" opacity="0.18"/>
+  <g fill="none" stroke="#7d8a68" stroke-width="6" stroke-linecap="round" opacity="0.22">
+    <path d="M1380 500 Q1398 360 1382 210 Q1376 120 1392 20"/>
+    <path d="M1460 500 Q1474 380 1462 260 Q1458 170 1472 60"/>
+    <path d="M1540 500 Q1552 390 1540 280"/>
+    <path d="M1384 330 h22 M1384 250 h20 M1464 360 h20 M1464 200 h18 M1542 350 h18"/>
+  </g>
+  <g fill="#8a9a76" opacity="0.16">
+    <ellipse cx="1340" cy="150" rx="52" ry="13" transform="rotate(-28 1340 150)"/>
+    <ellipse cx="1430" cy="110" rx="48" ry="12" transform="rotate(24 1430 110)"/>
+    <ellipse cx="1510" cy="180" rx="44" ry="11" transform="rotate(-20 1510 180)"/>
+  </g>
+  <g fill="none" stroke="#b98c3c" stroke-width="2" opacity="0.18">
+    <path d="M90 130 q28 -26 56 0 q28 26 56 0"/>
+    <path d="M120 170 q28 -26 56 0 q28 26 56 0"/>
+    <path d="M260 90 q24 -22 48 0 q24 22 48 0"/>
+  </g>
+  <rect width="1600" height="500" fill="url(#mist)"/>
+</svg>
