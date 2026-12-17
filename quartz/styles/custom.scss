@@ -1,43 +1,184 @@
-@use "./base.scss";
+/* ============================================================
+   Arknights Theme · 明日方舟集成战略双主题
+   浅色: 界园 (IS#8 歲の界園志異)
+   深色: 黑流树海 (IS#9 沉淪者の黑流樹海)
+   !important 压过 Quartz 默认值
+   ============================================================ */
 
-body { --bodyFont: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; --headerFont: var(--bodyFont); }
-body { background: var(--light); }
-article { font-size: 16px; line-height: 1.85; }
-article h1, article h2, article h3 { letter-spacing: -.025em; }
-article h2 { margin-top: 2.4rem; padding-bottom: .65rem; border-bottom: 1px solid var(--lightgray); }
-.page-title { font-size: 1.5rem; letter-spacing: -.05em; }
-.page-title a::before { content: "◈"; display: inline-block; margin-right: .55rem; color: var(--tertiary); }
-.eyebrow { font-size: .68rem; letter-spacing: .2em; color: var(--secondary); font-weight: 700; }
-.garden-intro { padding: 1.2rem 0 .6rem; }
-.garden-lead { font-size: 1.35rem; color: var(--dark); line-height: 1.6; }
+body {
+  --bodyFont: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  --headerFont: var(--bodyFont) !important;
+  background-color: var(--light) !important;
+  color: var(--dark);
+}
+
+/* ------- 界园 (浅色) ------- */
+:root,
+html:root,
+html:root[saved-theme="light"] {
+  --light: #faf6ee !important;
+  --lightgray: #d8cdae !important;
+  --gray: #b8ab8a !important;
+  --darkgray: #6a6258 !important;
+  --dark: #2c2925 !important;
+  --secondary: #c2942e !important;
+  --tertiary: #a07a24 !important;
+  --highlight: #e8dcc0 !important;
+  --textHighlight: #d4b46a88 !important;
+}
+
+/* ------- 黑流树海 (深色) ------- */
+:root[saved-theme="dark"],
+html:root[saved-theme="dark"] {
+  --light: #111319 !important;
+  --lightgray: #2d3139 !important;
+  --gray: #44484f !important;
+  --darkgray: #949a90 !important;
+  --dark: #e8e2d5 !important;
+  --secondary: #d4a574 !important;
+  --tertiary: #e8c088 !important;
+  --highlight: #2a2d36 !important;
+  --textHighlight: #d4a57488 !important;
+}
+
+/* ============================================================
+   排版
+   ============================================================ */
+article { font-size: 16px; line-height: 1.9; }
+article h1 { font-size: 1.9rem; letter-spacing: -.03em; font-weight: 700; margin-bottom: .8rem; }
+article h2 {
+  font-size: 1.5rem; letter-spacing: -.025em; font-weight: 700;
+  margin-top: 2.8rem; padding-bottom: .55rem;
+  border-bottom: 2px solid var(--secondary);
+}
+article h3 { font-size: 1.2rem; letter-spacing: -.02em; font-weight: 600; margin-top: 1.8rem; }
+article h4 { font-size: 1.05rem; font-weight: 600; }
+
+.page-title { font-size: 1.6rem; letter-spacing: -.04em; }
+.page-title a::before {
+  content: "◆"; display: inline-block; margin-right: .5rem;
+  color: var(--secondary); font-size: .75em;
+}
+
+.eyebrow {
+  font-size: .68rem; letter-spacing: .18em;
+  color: var(--tertiary); font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   首页花园
+   ============================================================ */
+.garden-intro { padding: 1.4rem 0 .6rem; }
+.garden-lead { font-size: 1.4rem; color: var(--dark); line-height: 1.65; }
 .garden-intro > p:not(.garden-lead) { color: var(--darkgray); }
-.garden-stats { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center; margin-top: 1.8rem; padding: 1.2rem 0; border-top: 1px solid var(--lightgray); border-bottom: 1px solid var(--lightgray); font-size: .8rem; color: var(--darkgray); }
-.garden-stats strong { font-size: 1.4rem; color: var(--secondary); margin-right: .35rem; }
-.growing::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--tertiary); border-radius: 50%; margin-right: .5rem; }
+.garden-stats {
+  display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center;
+  margin-top: 1.8rem; padding: 1.2rem 0;
+  border-top: 1px solid var(--lightgray);
+  border-bottom: 1px solid var(--lightgray);
+  font-size: .8rem; color: var(--darkgray);
+}
+.garden-stats strong { font-size: 1.4rem; color: var(--secondary); margin-right: .35rem; font-weight: 700; }
+.growing::before {
+  content: ""; display: inline-block; width: 8px; height: 8px;
+  background: var(--secondary); border-radius: 50%; margin-right: .55rem;
+  box-shadow: 0 0 8px var(--secondary);
+}
+
+/* ============================================================
+   课程卡片
+   ============================================================ */
 .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
-article .course-card { display: flex; flex-direction: column; padding: 1.3rem; border: 1px solid var(--lightgray); border-radius: 12px; background: transparent; text-decoration: none; font-weight: 400; transition: border-color .2s, transform .2s, background .2s; }
-article .course-card:hover { border-color: var(--tertiary); transform: translateY(-3px); background: var(--highlight); }
-.course-card .course-label { font-size: .58rem; letter-spacing: .13em; color: var(--secondary); }
-.course-card h3 { margin: .8rem 0 .4rem; font-size: 1.13rem; color: var(--dark); }
+article .course-card {
+  display: flex; flex-direction: column;
+  padding: 1.3rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: var(--light);
+  text-decoration: none; font-weight: 400;
+  transition: border-color .2s, transform .18s ease, background .2s;
+  position: relative; overflow: hidden;
+}
+article .course-card::before {
+  content: ""; position: absolute;
+  top: 0; left: 0; width: 18px; height: 18px;
+  border-top: 2px solid var(--secondary);
+  border-left: 2px solid var(--secondary);
+  opacity: 0; transition: opacity .2s;
+}
+article .course-card:hover {
+  border-color: var(--secondary);
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--highlight) 45%, var(--light));
+}
+article .course-card:hover::before { opacity: 1; }
+
+.course-card .course-label {
+  font-size: .6rem; letter-spacing: .16em;
+  color: var(--tertiary); font-weight: 700; text-transform: uppercase;
+}
+.course-card h3 { margin: .8rem 0 .4rem; font-size: 1.13rem; color: var(--dark); font-weight: 700; }
 .course-card p { font-size: .83rem; line-height: 1.7; margin: 0 0 1.2rem; color: var(--darkgray); }
-.course-count { margin-top: auto; font-size: .72rem; color: var(--secondary); display: flex; justify-content: space-between; }
+.course-count {
+  margin-top: auto; font-size: .72rem;
+  color: var(--secondary); display: flex; justify-content: space-between;
+  font-weight: 600;
+}
 .course-card .external-icon { display: none; }
-pre { border-radius: 9px; }
-blockquote { border-radius: 0 8px 8px 0; }
-article img { border-radius: 6px; }
-footer { border-top: 1px solid var(--lightgray); padding-top: 1rem; }
-body[data-slug="index"] .article-title { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.35; }
-body[data-slug="index"] .content-meta { display: none; }
-@media (max-width: 600px) { .course-grid { grid-template-columns: 1fr; } .garden-stats { gap: 1rem; } article { font-size: 15px; } }
-
-.course-card { position: relative; }
 .course-card h3 a.internal { background: transparent; padding: 0; }
-.course-card h3 a.internal:not([role="anchor"])::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
-
-
-
+.course-card h3 a.internal:not([role="anchor"])::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
 .course-card h3 a[role='anchor'] { display: none; }
 
+/* ============================================================
+   代码/引用/图片
+   ============================================================ */
+pre { border-radius: 6px; border: 1px solid var(--lightgray); }
+code { border-radius: 4px; }
+blockquote {
+  border-radius: 0 6px 6px 0;
+  border-left: 3px solid var(--secondary);
+  background: color-mix(in srgb, var(--highlight) 50%, var(--light));
+}
+article img { border-radius: 6px; border: 1px solid var(--lightgray); }
+footer { border-top: 1px solid var(--lightgray); padding-top: 1rem; color: var(--darkgray); }
+
+/* ============================================================
+   链接
+   ============================================================ */
+a { transition: color .18s ease; }
+a.internal { background-color: var(--highlight); border-radius: 4px; }
+a.internal:hover { background-color: color-mix(in srgb, var(--secondary) 25%, var(--highlight)); }
+
+/* ============================================================
+   teach-entry
+   ============================================================ */
 .teach-entry { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.2rem 0 1.6rem; }
-.teach-entry a { display: inline-block; padding: .55rem 1.1rem; border: 1px solid var(--lightgray); border-radius: 9px; font-size: .85rem; color: var(--dark); text-decoration: none; transition: border-color .2s, background .2s; }
-.teach-entry a:hover { border-color: var(--tertiary); background: var(--highlight); }
+.teach-entry a {
+  display: inline-block; padding: .55rem 1.1rem;
+  border: 1px solid var(--lightgray); border-radius: 6px;
+  font-size: .85rem; color: var(--dark); text-decoration: none;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.teach-entry a:hover { border-color: var(--secondary); background: var(--highlight); color: var(--secondary); }
+
+/* ============================================================
+   高亮 & 选中
+   ============================================================ */
+.text-highlight {
+  background-color: color-mix(in srgb, var(--secondary) 22%, transparent);
+  color: var(--dark); padding: 0.05rem 0.2rem; border-radius: 3px;
+}
+::selection {
+  background: color-mix(in srgb, var(--secondary) 55%, transparent);
+  color: var(--light);
+}
+
+/* ============================================================
+   移动端
+   ============================================================ */
+@media (max-width: 600px) {
+  .course-grid { grid-template-columns: 1fr; }
+  .garden-stats { gap: 1rem; }
+  article { font-size: 15px; }
+}
