@@ -1,10 +1,13 @@
+@use "./base.scss";
+
 /* ============================================================
-   Arknights Theme · 明日方舟集成战略双主题
-   浅色: 界园 (IS#8 歲の界園志異)
-   深色: 黑流树海 (IS#9 沉淪者の黑流樹海)
-   !important 压过 Quartz 默认值
+   Arknights Theme v5 · 明日方舟集成战略「素材拼接版」
+   浅色: 界园 (IS#8 歲の界園志異) — 竹枝+印章 SVG 横幅
+   深色: 黑流树海 (IS#9 沉淪者の黑流樹海) — 官方壁纸拆层拼接
+   布局红线: 不碰 .page / #quartz-body / .sidebar / .center
    ============================================================ */
 
+/* ---------- 字体 ---------- */
 body {
   --bodyFont: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
   --headerFont: var(--bodyFont) !important;
@@ -12,10 +15,8 @@ body {
   color: var(--dark);
 }
 
-/* ------- 界园 (浅色) ------- */
-:root,
-html:root,
-html:root[saved-theme="light"] {
+/* ---------- 主题变量（!important 压 Quartz 默认） ---------- */
+:root, html:root, html:root[saved-theme="light"] {
   --light: #faf6ee !important;
   --lightgray: #d8cdae !important;
   --gray: #b8ab8a !important;
@@ -25,11 +26,11 @@ html:root[saved-theme="light"] {
   --tertiary: #a07a24 !important;
   --highlight: #e8dcc0 !important;
   --textHighlight: #d4b46a88 !important;
+  --selection-bg: rgba(194, 148, 46, 0.55);
+  --hl-bg: rgba(194, 148, 46, 0.22);
+  --a-hover-bg: rgba(232, 220, 192, 0.9);
 }
-
-/* ------- 黑流树海 (深色) ------- */
-:root[saved-theme="dark"],
-html:root[saved-theme="dark"] {
+:root[saved-theme="dark"], html:root[saved-theme="dark"] {
   --light: #111319 !important;
   --lightgray: #2d3139 !important;
   --gray: #44484f !important;
@@ -39,90 +40,219 @@ html:root[saved-theme="dark"] {
   --tertiary: #e8c088 !important;
   --highlight: #2a2d36 !important;
   --textHighlight: #d4a57488 !important;
+  --selection-bg: rgba(212, 165, 116, 0.55);
+  --hl-bg: rgba(212, 165, 116, 0.22);
+  --a-hover-bg: rgba(212, 165, 116, 0.18);
 }
 
 /* ============================================================
-   排版
+   界园 (浅色) — 背景纹理 + 拼接横幅
    ============================================================ */
+:root:not([saved-theme="dark"]) {
+
+  body {
+    background-image:
+      url("/static/arknights-theme/garden-texture.svg"),
+      linear-gradient(135deg, #faf6ee 0%, #f5eddf 55%, #faf6ee 100%) !important;
+    background-size: 120px 120px, 100% 100% !important;
+    background-attachment: fixed !important;
+  }
+
+  /* 顶部拼接横幅: 暖色底 → 竹枝印章 → 底部融入纸色 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 340px;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      linear-gradient(180deg, rgba(250, 246, 238, 0) 42%, rgba(250, 246, 238, 0.85) 78%, #faf6ee 100%),
+      url("/static/arknights-theme/jieyuan-banner.svg"),
+      linear-gradient(180deg, #e9dcc0 0%, rgba(233, 220, 192, 0.45) 45%, rgba(250, 246, 238, 0) 100%);
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: 0 0, right -30px top 0, 0 0;
+    background-size: 100% 100%, 540px auto, 100% 100%;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, transparent 62%, rgba(154, 120, 54, 0.14) 100%);
+  }
+
+  /* 浅色卡片: 界园双角括号装饰 */
+  article .course-card {
+    border-radius: 0;
+    background: rgba(255, 253, 247, 0.88);
+  }
+  article .course-card::before,
+  article .course-card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--secondary);
+  }
+  article .course-card::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+  article .course-card::after  { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+  pre { box-shadow: 2px 2px 0 rgba(194, 148, 46, 0.3); }
+}
+
+/* ============================================================
+   黑流树海 (深色) — 壁纸拆层: HUD 文字 / 压暗渐变 / 图像
+   ============================================================ */
+:root[saved-theme="dark"] {
+
+  body {
+    background-image:
+      url("/static/arknights-theme/tree-texture.svg"),
+      linear-gradient(180deg, #0d0f14 0%, #111319 50%, #0d0f14 100%) !important;
+    background-size: 200px 200px, 100% 100% !important;
+    background-attachment: fixed !important;
+  }
+
+  /* 顶部拼接横幅: HUD 文字 + 压暗渐变 + 官方壁纸, 底部融入深色 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 380px;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      linear-gradient(180deg, rgba(17, 19, 25, 0) 30%, rgba(17, 19, 25, 0.6) 62%, #111319 100%),
+      url("/static/arknights-theme/heiliu-hud.svg"),
+      linear-gradient(90deg, rgba(13, 15, 20, 0.15) 0%, rgba(13, 15, 20, 0.45) 55%, rgba(13, 15, 20, 0.8) 100%),
+      url("/static/arknights-theme/dark-heiliushuhai.png");
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position: 0 0, right 2.5vw top 26px, 0 0, center 30%;
+    background-size: 100% 100%, 150px auto, 100% 100%, cover;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+  }
+
+  /* 卡片: 方舟式切角 */
+  article .course-card {
+    border-radius: 0;
+    background: rgba(26, 29, 36, 0.82);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
+  article .course-card:hover { background: rgba(26, 29, 36, 0.95); }
+
+  /* 代码块: 切角 + 琥珀描边 */
+  pre {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    box-shadow: 0 0 0 1px rgba(212, 165, 116, 0.14);
+  }
+
+  blockquote { background: rgba(212, 165, 116, 0.08) !important; }
+}
+
+/* ============================================================
+   共享排版装饰
+   ============================================================ */
+.page-title { font-size: 1.6rem; letter-spacing: -.04em; }
+.page-title::before {
+  content: "◆";
+  display: inline-block;
+  margin-right: .55rem;
+  color: var(--secondary);
+  font-size: .7em;
+}
+
 article { font-size: 16px; line-height: 1.9; }
 article h1 { font-size: 1.9rem; letter-spacing: -.03em; font-weight: 700; margin-bottom: .8rem; }
 article h2 {
-  font-size: 1.5rem; letter-spacing: -.025em; font-weight: 700;
-  margin-top: 2.8rem; padding-bottom: .55rem;
+  font-size: 1.5rem;
+  letter-spacing: -.025em;
+  font-weight: 700;
+  margin-top: 2.8rem;
+  padding-bottom: .55rem;
   border-bottom: 2px solid var(--secondary);
+  position: relative;
+}
+article h2::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--secondary);
 }
 article h3 { font-size: 1.2rem; letter-spacing: -.02em; font-weight: 600; margin-top: 1.8rem; }
 article h4 { font-size: 1.05rem; font-weight: 600; }
 
-.page-title { font-size: 1.6rem; letter-spacing: -.04em; }
-.page-title a::before {
-  content: "◆"; display: inline-block; margin-right: .5rem;
-  color: var(--secondary); font-size: .75em;
-}
-
 .eyebrow {
-  font-size: .68rem; letter-spacing: .18em;
-  color: var(--tertiary); font-weight: 600;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  color: var(--tertiary);
+  font-weight: 600;
   text-transform: uppercase;
 }
 
-/* ============================================================
-   首页花园
-   ============================================================ */
+/* ---------- 首页花园 ---------- */
 .garden-intro { padding: 1.4rem 0 .6rem; }
 .garden-lead { font-size: 1.4rem; color: var(--dark); line-height: 1.65; }
 .garden-intro > p:not(.garden-lead) { color: var(--darkgray); }
 .garden-stats {
-  display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center;
-  margin-top: 1.8rem; padding: 1.2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  align-items: center;
+  margin-top: 1.8rem;
+  padding: 1.2rem 0;
   border-top: 1px solid var(--lightgray);
   border-bottom: 1px solid var(--lightgray);
-  font-size: .8rem; color: var(--darkgray);
+  font-size: .8rem;
+  color: var(--darkgray);
 }
-.garden-stats strong { font-size: 1.4rem; color: var(--secondary); margin-right: .35rem; font-weight: 700; }
+.garden-stats strong {
+  font-size: 1.4rem;
+  color: var(--secondary);
+  margin-right: .35rem;
+  font-weight: 700;
+}
 .growing::before {
-  content: ""; display: inline-block; width: 8px; height: 8px;
-  background: var(--secondary); border-radius: 50%; margin-right: .55rem;
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--secondary);
+  border-radius: 50%;
+  margin-right: .55rem;
   box-shadow: 0 0 8px var(--secondary);
 }
 
-/* ============================================================
-   课程卡片
-   ============================================================ */
-.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
-article .course-card {
-  display: flex; flex-direction: column;
-  padding: 1.3rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 6px;
-  background: var(--light);
-  text-decoration: none; font-weight: 400;
-  transition: border-color .2s, transform .18s ease, background .2s;
-  position: relative; overflow: hidden;
-}
-article .course-card::before {
-  content: ""; position: absolute;
-  top: 0; left: 0; width: 18px; height: 18px;
-  border-top: 2px solid var(--secondary);
-  border-left: 2px solid var(--secondary);
-  opacity: 0; transition: opacity .2s;
-}
-article .course-card:hover {
-  border-color: var(--secondary);
-  transform: translateY(-3px);
-  background: color-mix(in srgb, var(--highlight) 45%, var(--light));
-}
-article .course-card:hover::before { opacity: 1; }
-
+/* ---------- 课程卡片 ---------- */
+.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .course-card .course-label {
-  font-size: .6rem; letter-spacing: .16em;
-  color: var(--tertiary); font-weight: 700; text-transform: uppercase;
+  font-size: .6rem;
+  letter-spacing: .16em;
+  color: var(--tertiary);
+  font-weight: 700;
+  text-transform: uppercase;
 }
 .course-card h3 { margin: .8rem 0 .4rem; font-size: 1.13rem; color: var(--dark); font-weight: 700; }
 .course-card p { font-size: .83rem; line-height: 1.7; margin: 0 0 1.2rem; color: var(--darkgray); }
 .course-count {
-  margin-top: auto; font-size: .72rem;
-  color: var(--secondary); display: flex; justify-content: space-between;
+  margin-top: auto;
+  font-size: .72rem;
+  color: var(--secondary);
+  display: flex;
+  justify-content: space-between;
   font-weight: 600;
 }
 .course-card .external-icon { display: none; }
@@ -130,55 +260,68 @@ article .course-card:hover::before { opacity: 1; }
 .course-card h3 a.internal:not([role="anchor"])::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
 .course-card h3 a[role='anchor'] { display: none; }
 
-/* ============================================================
-   代码/引用/图片
-   ============================================================ */
+/* ---------- 代码/引用/图片/页脚 ---------- */
 pre { border-radius: 6px; border: 1px solid var(--lightgray); }
 code { border-radius: 4px; }
 blockquote {
   border-radius: 0 6px 6px 0;
   border-left: 3px solid var(--secondary);
-  background: color-mix(in srgb, var(--highlight) 50%, var(--light));
+  background: var(--highlight);
 }
 article img { border-radius: 6px; border: 1px solid var(--lightgray); }
 footer { border-top: 1px solid var(--lightgray); padding-top: 1rem; color: var(--darkgray); }
 
-/* ============================================================
-   链接
-   ============================================================ */
+/* ---------- 链接 ---------- */
 a { transition: color .18s ease; }
 a.internal { background-color: var(--highlight); border-radius: 4px; }
-a.internal:hover { background-color: color-mix(in srgb, var(--secondary) 25%, var(--highlight)); }
+a.internal:hover { background-color: var(--a-hover-bg); }
 
-/* ============================================================
-   teach-entry
-   ============================================================ */
+/* ---------- teach-entry 导航 ---------- */
 .teach-entry { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.2rem 0 1.6rem; }
 .teach-entry a {
-  display: inline-block; padding: .55rem 1.1rem;
-  border: 1px solid var(--lightgray); border-radius: 6px;
-  font-size: .85rem; color: var(--dark); text-decoration: none;
+  display: inline-block;
+  padding: .55rem 1.1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  font-size: .85rem;
+  color: var(--dark);
+  text-decoration: none;
   transition: border-color .2s, background .2s, color .2s;
 }
-.teach-entry a:hover { border-color: var(--secondary); background: var(--highlight); color: var(--secondary); }
+.teach-entry a:hover {
+  border-color: var(--secondary);
+  background: var(--highlight);
+  color: var(--secondary);
+}
 
-/* ============================================================
-   高亮 & 选中
-   ============================================================ */
+/* ---------- 高亮 & 选中 ---------- */
 .text-highlight {
-  background-color: color-mix(in srgb, var(--secondary) 22%, transparent);
-  color: var(--dark); padding: 0.05rem 0.2rem; border-radius: 3px;
+  background-color: var(--hl-bg);
+  color: var(--dark);
+  padding: .05rem .2rem;
+  border-radius: 3px;
 }
 ::selection {
-  background: color-mix(in srgb, var(--secondary) 55%, transparent);
+  background: var(--selection-bg);
   color: var(--light);
 }
 
-/* ============================================================
-   移动端
-   ============================================================ */
+/* ---------- TOC 激活项 ---------- */
+.toc .active {
+  color: var(--secondary) !important;
+  border-left: 2px solid var(--secondary);
+  padding-left: .35rem;
+}
+
+/* ---------- 移动端 ---------- */
 @media (max-width: 600px) {
   .course-grid { grid-template-columns: 1fr; }
   .garden-stats { gap: 1rem; }
   article { font-size: 15px; }
+  body { background-attachment: scroll !important; }
+  :root:not([saved-theme="dark"]) body::before {
+    height: 220px;
+    background-size: 100% 100%, 320px auto, 100% 100%;
+  }
+  :root[saved-theme="dark"] body::before { height: 240px; }
 }
