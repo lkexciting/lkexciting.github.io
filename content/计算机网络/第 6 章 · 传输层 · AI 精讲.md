@@ -1,5 +1,5 @@
 ---
-title: 第 6 章 · 传输层
+title: 第 6 章 · 传输层 · AI 精讲
 tags:
   - 计算机网络
   - TCP
@@ -7,10 +7,11 @@ tags:
   - QUIC
   - 计算
 aliases:
+  - 计算机网络/第-6-章-·-传输层
   - 计算机网络/Chapter6
 ---
 
-# 第 6 章 · 传输层
+# 第 6 章 · 传输层 · AI 精讲
 
 > 学习顺序：process-to-process服务→连接与缓冲问题→UDP/RPC/RTP→TCP首部与序号→窗口/定时器→拥塞控制→QUIC与BBR。解释采用中文，字段、机制和考试关键词保留英文。
 
@@ -492,3 +493,48 @@ BBR是拥塞控制算法，QUIC是传输协议，两者不绑定；QUIC可用不
 > The sender is limited by both the receive window and the congestion window, and must subtract the data already in flight.
 >
 > QUIC avoids head-of-line blocking across independent streams, while preserving ordering within each stream.
+
+
+---
+
+## Homework 6 — 传输层（作业自答）
+
+> 来源：`Homework 6.pdf` 与 `Homework 6answer.md`。
+
+### H6-1 两边 SERVERPORT 必须相同
+
+SERVERPORT 是双方约好的接头点：服务器 bind 后监听，客户端 connect 填同一目标端口。不一致时连接请求找不到监听套接字，连接被拒或被丢。
+
+### H6-2 两次握手为何仍可能死锁
+
+可能。A 发 CR(x) 后崩溃，B 回 ACK 即进入 ESTABLISHED 等数据，A 根本不知建过连接；A 重启后若序号仍是 x，B 当旧副本丢弃，两边互等。三次握手中 B 必须等 A 对自己序号 y 的确认才建立，过期连接被丢弃。同时 open 也会让两次握手分不清主叫与应答。
+
+### H6-3 有 IP 为何还要 UDP
+
+UDP 做两件裸 IP 不做的事：端口号分发（IP 只送到机器，UDP 送到进程）；整体校验和（IP 首部校验只管头部）。UDP 仅 8 字节开销，适合 DNS/RPC 这类一问一答。
+
+### H6-4 1 Gbit/s 光纤上的 RPC 效率
+
+光纤速度 $c/1.5 \approx 2\times10^8$ m/s。发送时延 $128\times8/10^9 = 1.024\mu s$；传播时延 $100\text{km}/2\times10^8 = 500\mu s$。一来一回 $\approx 1002\mu s$，有效 $2.048\mu s$，效率 $\approx 0.2\%$。
+
+### H6-5 IP 分片重组对 TCP 透明，TCP 还要管乱序吗
+
+要。重组只保证同一数据报的碎片拼回，不同数据报仍可乱序到达，段随之乱序，接收端靠 TCP 序号重排。分片还放大丢包：一个分片丢，整段重传。
+
+### H6-6 65495 的由来
+
+IP 总长度 16 位上限 65535 字节；$65535 - 20(\text{IP}) - 20(\text{TCP}) = 65495$。
+
+### H6-7 Jacobson 算法更新 RTT
+
+$\text{RTT}_{new} = 0.9\times\text{old} + 0.1\times\text{sample}$：29.6 → 29.84 → 29.256 ms，约 29.26 ms。$\alpha$ 大则旧值权重大，起平滑作用。
+
+### H6-8 64 位序号、75 Tbps 的分组寿命上限
+
+序号空间 $2^{64} \approx 1.845\times10^{19}$ 字节，速率 $75\text{Tbps} = 9.375\times10^{12}$ 字节/秒，回绕时间 $\approx 1.97\times10^6$ 秒 $\approx 22.8$ 天。分组寿命必须小于约 22.8 天。
+
+### H6-9 Reno 吃满 10 Mbps 链路
+
+- $W_{max} = 10^6\times0.15/(1500\times8) = 125$ 段。
+- 拥塞避免期平均窗口 $(62.5+125)/2 = 93.75$ 段，平均吞吐 $0.75\times10 = 7.5$ Mbps。
+- 丢包后从 62.5 每 RTT 加 1 爬回 125：$62.5\times150\text{ms} = 9.375$ 秒。

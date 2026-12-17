@@ -1,15 +1,16 @@
 ---
-title: 第 4 章 · MAC 子层
+title: 第 4 章 · MAC 子层 · AI 精讲
 tags:
   - 计算机网络
   - MAC
   - 计算
   - 画图
 aliases:
+  - 计算机网络/第-4-章-·-MAC-子层
   - 计算机网络/notes/Chapter4
 ---
 
-# 第 4 章 · MAC 子层
+# 第 4 章 · MAC 子层 · AI 精讲
 
 >
 > <strong>英文考试适应方式：</strong>专业术语和机制名称优先保留 English，首次出现配中文解释；计算推导仍用中文讲清。练习时先识别英文题目中的 givens / assumptions / unknowns（已知条件/假设/待求量），最后尝试用简短英文写出结论。
