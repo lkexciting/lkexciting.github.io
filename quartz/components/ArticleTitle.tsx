@@ -72,9 +72,17 @@ var applySectionMarks = function () {
   var headings = document.querySelectorAll("article h2, article h3")
   for (var i = 0; i < headings.length; i++) {
     var h = headings[i]
-    // 跳过整条都是页内链接的导航标题（如 [[#1. xxx]] 渲染出的 h2）
-    if (h.children.length === 1 && h.firstElementChild.tagName === "A" && (h.firstElementChild.getAttribute("href") || "").indexOf("#") === 0) continue
     var text = (h.textContent || "").trim()
+    // 跳过"整条内容都在页内链接里"的导航标题（如 [[#1. xxx]] 渲染出的 h2）。
+    // 注意：Quartz 正文标题 = 标题文本 + 尾部 anchor 图标链接（唯一元素子节点是 A、
+    // href 以 # 开头，但文本在 A 外），不能按这两条跳过，否则全部标题都会被误跳。
+    var anchor = h.children.length === 1 ? h.firstElementChild : null
+    if (
+      anchor &&
+      anchor.tagName === "A" &&
+      (anchor.getAttribute("href") || "").indexOf("#") === 0 &&
+      (anchor.textContent || "").trim() === text
+    ) continue
     var level = 0
     if (h.tagName === "H2") {
       level = matchLevel(rule.h2 || [], text)
