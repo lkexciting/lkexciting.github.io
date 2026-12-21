@@ -38,12 +38,17 @@ const ArticleTitle: QuartzComponent = ({ fileData, displayClass }: QuartzCompone
   )
 }
 
-/** 小节级：客户端按表给 h2/h3 标题插入高亮星；SPA 导航后在 nav 事件里重打 */
+/** 小节级：客户端按表给 h2/h3 标题与右侧目录条目插入高亮星；SPA 导航后在 nav 事件里重打 */
 ArticleTitle.afterDOMLoaded = `
 var PAGES = ${JSON.stringify(priorityPages)}
+var STAR_POINTS = "${STAR_POINTS}"
 var SEC_STAR = function (level) {
   var cls = level === 2 ? "star-solid" : "star-ring"
-  return '<span class="sec-mark l' + level + '" aria-hidden="true"><svg viewBox="0 0 20 20"><polygon class="' + cls + '" points="${STAR_POINTS}"/></svg></span>'
+  return '<span class="sec-mark l' + level + '" aria-hidden="true"><svg viewBox="0 0 20 20"><polygon class="' + cls + '" points="' + STAR_POINTS + '"/></svg></span>'
+}
+var TOC_STAR = function (level) {
+  var cls = level === 2 ? "star-solid" : "star-ring"
+  return '<span class="toc-mark l' + level + '" aria-hidden="true"><svg viewBox="0 0 20 20"><polygon class="' + cls + '" points="' + STAR_POINTS + '"/></svg></span>'
 }
 var findRule = function (path) {
   var decoded = decodeURIComponent(path)
@@ -65,10 +70,14 @@ var matchLevel = function (rules, text) {
   return 0
 }
 var applySectionMarks = function () {
-  var marks = document.querySelectorAll(".sec-mark")
+  var marks = document.querySelectorAll(".sec-mark, .toc-mark")
   for (var i = 0; i < marks.length; i++) marks[i].remove()
   var rule = findRule(location.pathname)
   if (!rule) return
+  // 目录条目映射：标题 id -> 目录链接
+  var tocMap = {}
+  var tocLinks = document.querySelectorAll(".toc a[data-for]")
+  for (var t = 0; t < tocLinks.length; t++) tocMap[tocLinks[t].getAttribute("data-for")] = tocLinks[t]
   var headings = document.querySelectorAll("article h2, article h3")
   for (var i = 0; i < headings.length; i++) {
     var h = headings[i]
@@ -95,7 +104,11 @@ var applySectionMarks = function () {
     } else {
       level = matchLevel(rule.h3 || [], text)
     }
-    if (level) h.insertAdjacentHTML("afterbegin", SEC_STAR(level))
+    if (level) {
+      h.insertAdjacentHTML("afterbegin", SEC_STAR(level))
+      var tocA = tocMap[h.id]
+      if (tocA) tocA.insertAdjacentHTML("afterbegin", TOC_STAR(level))
+    }
   }
 }
 applySectionMarks()
@@ -114,18 +127,18 @@ ArticleTitle.css = `
 }
 .priority-mark svg,
 .sec-mark svg {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 .sec-mark {
   display: inline-block;
-  margin-right: 0.45rem;
-  vertical-align: 0.06em;
+  margin-right: 0.5rem;
+  vertical-align: 0.08em;
 }
 .sec-mark svg {
-  width: 12px;
-  height: 12px;
+  width: 15px;
+  height: 15px;
 }
 svg polygon.star-solid {
   fill: var(--secondary);
@@ -136,10 +149,39 @@ svg polygon.star-ring {
   stroke-width: 1.8;
   stroke-linejoin: round;
 }
-/* 高亮：实心星带微光晕 */
+/* 高亮：实心星带光晕 */
 .priority-mark.l2 svg,
 .sec-mark.l2 svg {
-  filter: drop-shadow(0 0 4px var(--textHighlight));
+  filter: drop-shadow(0 0 5px var(--textHighlight));
+}
+/* 带星小节标题：荧光带高亮（重点章更宽，较重点更窄更淡） */
+article h2:has(> .sec-mark),
+article h3:has(> .sec-mark) {
+  margin-left: -0.5rem;
+  padding-left: 0.5rem;
+  border-radius: 0.3rem;
+}
+article h2:has(> .sec-mark.l2),
+article h3:has(> .sec-mark.l2) {
+  background: linear-gradient(to right, var(--textHighlight) -5rem, transparent 16rem);
+}
+article h2:has(> .sec-mark.l1),
+article h3:has(> .sec-mark.l1) {
+  background: linear-gradient(to right, var(--textHighlight) -3rem, transparent 9rem);
+}
+/* 右侧目录中的重点标志（小号星） */
+.toc-mark {
+  display: inline-flex;
+  margin-right: 0.35rem;
+  vertical-align: -0.02em;
+}
+.toc-mark svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+.toc-mark.l2 svg {
+  filter: drop-shadow(0 0 3px var(--textHighlight));
 }
 `
 
