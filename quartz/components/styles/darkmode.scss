@@ -24,24 +24,27 @@
   color-scheme: dark;
 }
 
-:root[saved-theme="light"] {
+:root[saved-theme="light"],
+:root[saved-theme="default"] {
   color-scheme: light;
 }
 
-:root[saved-theme="dark"] .darkmode {
-  & > .dayIcon {
-    display: none;
-  }
-  & > .nightIcon {
-    display: inline;
-  }
+/* 三态图标：日间=太阳、默认=王冠、夜间=月亮；无 saved-theme 属性（JS 禁用）时兜底显示默认 */
+.darkmode > svg {
+  display: none;
 }
-
-:root .darkmode {
-  & > .dayIcon {
-    display: inline;
-  }
-  & > .nightIcon {
-    display: none;
-  }
+.darkmode > .defaultIcon {
+  display: inline;
+}
+:root[saved-theme="light"] .darkmode > .defaultIcon {
+  display: none;
+}
+:root[saved-theme="light"] .darkmode > .dayIcon {
+  display: inline;
+}
+:root[saved-theme="dark"] .darkmode > .defaultIcon {
+  display: none;
+}
+:root[saved-theme="dark"] .darkmode > .nightIcon {
+  display: inline;
 }

@@ -58,22 +58,26 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* 日间模式背景：双角色对峙场景 */
+:root[saved-theme="light"] body {
+  background-image:
+    linear-gradient(180deg, rgba(250, 246, 238, 0.62) 0%, rgba(250, 246, 238, 0.72) 40%, rgba(250, 246, 238, 0.93) 100%),
+    url("/static/arknights-theme/jieyuan/scenery-jieyuan.webp"),
+    url("/static/arknights-theme/shared/paper-texture.svg");
+}
+
+/* 默认模式背景：棋盘博弈场景（新访客初始态） */
+:root[saved-theme="default"] body {
+  background-image:
+    linear-gradient(180deg, rgba(243, 246, 251, 0.6) 0%, rgba(243, 246, 251, 0.7) 40%, rgba(243, 246, 251, 0.92) 100%),
+    url("/static/arknights-theme/default/scenery-chessboard.webp"),
+    url("/static/arknights-theme/shared/paper-texture.svg");
+}
+
 /* ------------------------------------------------------------------ */
 /* 界园 · 浅色主题                                                     */
 /* ------------------------------------------------------------------ */
 :root:not([saved-theme="dark"]) {
-  body {
-    background-color: #faf6ee;
-    background-image:
-      linear-gradient(180deg, rgba(250, 246, 238, 0.62) 0%, rgba(250, 246, 238, 0.72) 40%, rgba(250, 246, 238, 0.93) 100%),
-      url("/static/arknights-theme/jieyuan/scenery-jieyuan.webp"),
-      url("/static/arknights-theme/shared/paper-texture.svg");
-    background-size: 100% 100%, cover, 120px 120px;
-    background-position: center, center, top left;
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-attachment: fixed;
-  }
-
   body::after {
     content: "";
     position: fixed;

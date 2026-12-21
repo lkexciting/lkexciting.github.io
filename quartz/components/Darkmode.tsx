@@ -38,6 +38,21 @@ const Darkmode: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) 
         <title>{i18n(cfg.locale).components.themeToggle.lightMode}</title>
         <path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path>
       </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        version="1.1"
+        class="defaultIcon"
+        viewBox="0 0 35 35"
+        style="enable-background:new 0 0 35 35"
+        aria-label="默认主题"
+      >
+        <title>默认主题</title>
+        <path d="M6,24 L7,11.5 L13,17.5 L17.5,8 L22,17.5 L28,11.5 L29,24 Z"></path>
+        <circle cx="7" cy="10" r="2"></circle>
+        <circle cx="17.5" cy="6.5" r="2"></circle>
+        <circle cx="28" cy="10" r="2"></circle>
+        <rect x="5" y="26" width="25" height="4.5" rx="1"></rect>
+      </svg>
     </button>
   )
 }
