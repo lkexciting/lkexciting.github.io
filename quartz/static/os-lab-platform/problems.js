@@ -1,10 +1,10 @@
-/* OS 上机考试复习题库 —— 11 道纯 C 编程题（按老师 2026-12-22 新范围：调度算法 + 内存地址翻译 + 同步）
+/* OS 上机考试复习题库 —— 8 道纯 C 编程题（按老师 2026-12-22 二次调整：必考=调度算法（含两个小题），Bonus=内存地址翻译）
  * 每题格式：starter(待补全) + solution(可编译参考) + tests(stdin/expected)
  * 编译: gcc -std=gnu11 -O2 -Wall -Wextra -pthread
  */
 const PROBLEMS = [
   {
-    id: "01", no: "01", title: "计算跨了几页", category: "内存",
+    id: "01", no: "01", title: "计算跨了几页", category: "内存·Bonus",
     tags: ["分页", "地址计算"], level: 1,
     brief: "给定区间 [start, end)，求它一共跨越多少个物理页。",
     statement: `<p>虚拟地址按 <code>PGSIZE</code> 切成页。给定半开区间 <code>[start, end)</code>，求这个区间落在几个不同的页里。</p>
@@ -34,7 +34,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "03", no: "03", title: "查询三级页表", category: "内存",
+    id: "03", no: "03", title: "查询三级页表", category: "内存·Bonus",
     tags: ["Sv39", "get_pte"], level: 3,
     brief: "模拟 Sv39 三级页表查表：任一级缺 V 位就返回 NULL。",
     statement: `<p>用三个长度为 512 的数组模拟 Sv39 的三级页表。输入先给出若干页表项赋值，再给一个查询 <code>(i2, i1, i0)</code>。</p>
@@ -62,7 +62,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "04", no: "04", title: "建立单级映射", category: "内存",
+    id: "04", no: "04", title: "建立单级映射", category: "内存·Bonus",
     tags: ["页表", "create_mapping"], level: 2,
     brief: "把连续虚页映射到连续物理页，写出每个 PTE。",
     statement: `<p>单级页表中，一个页表项的格式是 <code>PTE = (ppn &lt;&lt; 12) | perm</code>，其中 <code>ppn</code> 是物理页号，<code>perm</code> 是权限位。</p>
@@ -92,7 +92,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "05", no: "05", title: "检查整段内存能否读取", category: "内存",
+    id: "05", no: "05", title: "检查整段内存能否读取", category: "内存·Bonus",
     tags: ["权限", "PTE"], level: 2,
     brief: "逐页检查 V 位和所需权限，找出第一个不合格的页。",
     statement: `<p>有一段连续内存，每页对应一个页表项 <code>pte[i]</code>（十六进制输入）。要检查整段是否都能以 <code>perm</code> 权限访问。</p>
@@ -122,7 +122,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "11", no: "11", title: "模拟 do_timer + schedule", category: "调度",
+    id: "11", no: "11", title: "模拟 do_timer + schedule", category: "调度·必考",
     tags: ["调度", "时间片", "必考"], level: 3,
     brief: "按 counter 选最大者，全 0 时按 priority 重置后重选。",
     statement: `<p>模拟 Lab2 的调度器。输入 <code>n</code> 个进程，下标即 pid，<code>pid=0</code> 是 idle 不参与竞争。每个进程给出 <code>priority / counter / state</code>，<code>state=1</code> 表示可运行。</p>
@@ -159,7 +159,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "12", no: "12", title: "FCFS / SJF 等待时间", category: "调度",
+    id: "12", no: "12", title: "FCFS / SJF 等待时间", category: "调度·必考",
     tags: ["调度", "FCFS", "SJF"], level: 2,
     brief: "非抢占调度下，算所有进程的等待时间总和。",
     statement: `<p>给定 <code>n</code> 个进程的到达时间 <code>at</code> 和服务时间 <code>bt</code>，分别用 <strong>FCFS</strong>（先来先服务）和 <strong>SJF</strong>（短作业优先，非抢占）调度，输出各自的<strong>等待时间总和</strong>。</p>
@@ -188,7 +188,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "13", no: "13", title: "RR 时间片轮转", category: "调度",
+    id: "13", no: "13", title: "RR 时间片轮转", category: "调度·必考",
     tags: ["调度", "RR"], level: 2,
     brief: "输出 RR 调度下每次上 CPU 的进程 pid。",
     statement: `<p>实现时间片轮转（Round Robin）调度。所有进程按输入顺序入队，每次从队头取出一个进程，让它运行 <code>min(剩余时间, q)</code> 这么长时间，并输出它的 pid。</p>
@@ -216,73 +216,11 @@ const PROBLEMS = [
       { name: "隐藏 · 单进程", input: "1 2\n7 5\n", expected: "7 7 7\n", hidden: true }
     ]
   },
+
+
 
   {
-    id: "14", no: "14", title: "并发转账", category: "同步",
-    tags: ["互斥锁", "高并发", "高频"], level: 3,
-    brief: "多线程同时给共享账户加钱，用锁保证结果精确。",
-    statement: `<p><code>n</code> 个线程，每个线程循环 <code>iterations</code> 次，每次给全局账户 <code>balance</code> 加 1。正确的最终余额应该是 <code>n * iterations</code>。</p>
-      <p>题目里的 starter 故意没有加锁（还插了 <code>sched_yield()</code> 放大竞态），你要用已有的互斥锁 <code>lock</code> 保护更新，让结果精确。</p>`,
-    params: [
-      { name: "n", desc: "线程数" },
-      { name: "iterations", desc: "每线程循环次数" },
-      { name: "balance", desc: "共享账户" }
-    ],
-    requirements: `<ul><li>用 <code>pthread_mutex_lock</code> / <code>unlock</code> 包住对 <code>balance</code> 的读写。</li>
-      <li>锁必须配对：所有路径都要 unlock。</li>
-      <li>临界区尽量小——只包住 <code>balance++</code> 那一句。</li></ul>`,
-    io: { input: "一行两个整数：n iterations", output: "最终余额" },
-    header: `#include <pthread.h>\nstatic long balance = 0;\nstatic pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;\nstatic int iterations;\n\nvoid *transfer(void *arg);`,
-    hint: `for (i...) { pthread_mutex_lock(&lock); balance++; pthread_mutex_unlock(&lock); }`,
-    explanation: `<p>手册同步篇的第一条铁律：锁配对 + 临界区最小。<code>balance++</code> 看着是一句，实际是「读-改-写」三步，不加锁必然丢更新。</p>
-      <p>别把整个循环包进一把锁——那样虽然结果正确，但等于串行执行，而且老师 tips 里明确会看「锁范围」。正确做法是每次加 1 前后各加一次锁操作。</p>
-      <p>这就是老师说的「大样例、高并发」自测：用 10 万次以上循环跑，确认结果精确。</p>`,
-    starter: `#include <stdio.h>\n#include <pthread.h>\n#include <sched.h>\n\n#define MAX_T 16\nstatic long balance = 0;\nstatic pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;\nstatic int iterations;\n\nvoid *transfer(void *arg) {\n    (void)arg;\n    /* TODO: 用 lock 保护 balance 的更新 */\n    for (int i = 0; i < iterations; i++) {\n        balance = balance + 1;\n        if (i % 64 == 0) sched_yield();\n    }\n    return NULL;\n}\n\nint main(void) {\n    int n;\n    if (scanf("%d %d", &n, &iterations) != 2) return 0;\n    pthread_t t[MAX_T];\n    for (int i = 0; i < n; i++) pthread_create(&t[i], NULL, transfer, NULL);\n    for (int i = 0; i < n; i++) pthread_join(t[i], NULL);\n    printf("%ld\\n", balance);\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n#include <pthread.h>\n#include <sched.h>\n\n#define MAX_T 16\nstatic long balance = 0;\nstatic pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;\nstatic int iterations;\n\nvoid *transfer(void *arg) {\n    (void)arg;\n    for (int i = 0; i < iterations; i++) {\n        pthread_mutex_lock(&lock);\n        balance = balance + 1;\n        pthread_mutex_unlock(&lock);\n        if (i % 64 == 0) sched_yield();\n    }\n    return NULL;\n}\n\nint main(void) {\n    int n;\n    if (scanf("%d %d", &n, &iterations) != 2) return 0;\n    pthread_t t[MAX_T];\n    for (int i = 0; i < n; i++) pthread_create(&t[i], NULL, transfer, NULL);\n    for (int i = 0; i < n; i++) pthread_join(t[i], NULL);\n    printf("%ld\\n", balance);\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1", input: "2 100000\n", expected: "200000\n" },
-      { name: "样例 2 · 四线程", input: "4 50000\n", expected: "200000\n" },
-      { name: "边界 · 八线程", input: "8 10000\n", expected: "80000\n" },
-      { name: "边界 · 单线程", input: "1 100\n", expected: "100\n" }
-    ]
-  },
-
-  {
-    id: "15", no: "15", title: "实现可关闭的队列", category: "同步",
-    tags: ["条件变量", "生产者消费者", "高频"], level: 4,
-    brief: "带 close 语义的生产者消费者：关闭且排空后消费者才退出。",
-    statement: `<p>经典有界缓冲区（容量固定 16），<code>nprod</code> 个生产者各生产 <code>total/nprod</code> 个 item，<code>ncons</code> 个消费者取走 item。</p>
-      <p>关键在「关闭」语义：每生产完自己的份额，最后一个生产者把 <code>closed</code> 置 1 并广播；消费者在「缓冲区空 <strong>且</strong> closed」时才退出，否则继续等。</p>
-      <p>程序最后打印消费者取走的总数，正确值应等于 <code>total</code>。</p>`,
-    params: [
-      { name: "total", desc: "总 item 数" },
-      { name: "nprod", desc: "生产者数" },
-      { name: "ncons", desc: "消费者数" }
-    ],
-    requirements: `<ul><li>生产者：lock → <code>while (count == CAP) wait(not_full)</code> → 写入 → signal(not_empty) → unlock。</li>
-      <li>消费者：lock → <code>while (count == 0 &amp;&amp; !closed) wait(not_empty)</code> → 判断退出 → 取出 → signal(not_full) → unlock。</li>
-      <li>等待必须用 <code>while</code> 不能用 <code>if</code>（虚假唤醒 + 多线程抢资源）。</li>
-      <li>退出前必须 unlock，否则其他线程永久阻塞。</li></ul>`,
-    io: { input: "一行三个整数：total nprod ncons", output: "消费者取走的 item 总数" },
-    header: `#define CAP 16\nstatic int buf[CAP], head, tail, count;\nstatic int closed, consumed, total, nprod, ncons, per_prod;\nstatic pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nstatic pthread_cond_t not_full  = PTHREAD_COND_INITIALIZER;\nstatic pthread_cond_t not_empty = PTHREAD_COND_INITIALIZER;`,
-    hint: `关闭判断放在锁内：if (count == 0 && closed) { unlock; break; }`,
-    explanation: `<p>这题把手册同步篇的三条铁律全考了：</p>
-      <ol><li>等待用 <code>while</code> 不用 <code>if</code>——醒来后条件可能已被别的线程改变。</li>
-      <li>锁配对——包括 <code>break</code> 退出路径在内，每条路径都要 unlock。</li>
-      <li>临界区最小——只有读写 buf / count / closed 的几行在锁内。</li></ol>
-      <p>另一个高频死锁：抱着 mutex 去等条件，或者生产者拿不到 mutex 就没法 signal。本题的等待都在持有 m 的情况下调用 <code>pthread_cond_wait</code>（它会自动释放 m），这是正确写法。</p>`,
-    starter: `#include <stdio.h>\n#include <pthread.h>\n\n#define CAP 16\nstatic int buf[CAP], head = 0, tail = 0, count = 0;\nstatic int closed = 0, consumed = 0, total, nprod, ncons, per_prod;\nstatic pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nstatic pthread_cond_t not_full  = PTHREAD_COND_INITIALIZER;\nstatic pthread_cond_t not_empty = PTHREAD_COND_INITIALIZER;\n\nvoid *producer(void *arg) {\n    (void)arg;\n    for (int i = 0; i < per_prod; i++) {\n        /* TODO: 等 not_full，写入 buf[tail]，signal not_empty */\n    }\n    pthread_mutex_lock(&m);\n    if (--nprod == 0) { closed = 1; pthread_cond_broadcast(&not_empty); }\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *consumer(void *arg) {\n    (void)arg;\n    while (1) {\n        /* TODO: while(count==0 && !closed) 等待；\n           若 count==0 && closed 则 unlock 后 break；\n           否则取走一个，signal not_full，unlock，consumed++ */\n    }\n    return NULL;\n}\n\nint main(void) {\n    if (scanf("%d %d %d", &total, &nprod, &ncons) != 3) return 0;\n    per_prod = total / nprod;\n    pthread_t p[16], c[16];\n    for (int i = 0; i < nprod; i++) pthread_create(&p[i], NULL, producer, NULL);\n    for (int i = 0; i < ncons; i++) pthread_create(&c[i], NULL, consumer, NULL);\n    for (int i = 0; i < nprod; i++) pthread_join(p[i], NULL);\n    for (int i = 0; i < ncons; i++) pthread_join(c[i], NULL);\n    printf("%d\\n", consumed);\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n#include <pthread.h>\n\n#define CAP 16\nstatic int buf[CAP], head = 0, tail = 0, count = 0;\nstatic int closed = 0, consumed = 0, total, nprod, ncons, per_prod;\nstatic pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\nstatic pthread_cond_t not_full  = PTHREAD_COND_INITIALIZER;\nstatic pthread_cond_t not_empty = PTHREAD_COND_INITIALIZER;\n\nvoid *producer(void *arg) {\n    (void)arg;\n    for (int i = 0; i < per_prod; i++) {\n        pthread_mutex_lock(&m);\n        while (count == CAP) pthread_cond_wait(&not_full, &m);\n        buf[tail] = 1;\n        tail = (tail + 1) % CAP;\n        count++;\n        pthread_cond_signal(&not_empty);\n        pthread_mutex_unlock(&m);\n    }\n    pthread_mutex_lock(&m);\n    if (--nprod == 0) { closed = 1; pthread_cond_broadcast(&not_empty); }\n    pthread_mutex_unlock(&m);\n    return NULL;\n}\n\nvoid *consumer(void *arg) {\n    (void)arg;\n    while (1) {\n        pthread_mutex_lock(&m);\n        while (count == 0 && !closed) pthread_cond_wait(&not_empty, &m);\n        if (count == 0 && closed) { pthread_mutex_unlock(&m); break; }\n        int item = buf[head];\n        head = (head + 1) % CAP;\n        count--;\n        consumed++;\n        pthread_cond_signal(&not_full);\n        pthread_mutex_unlock(&m);\n        (void)item;\n    }\n    return NULL;\n}\n\nint main(void) {\n    if (scanf("%d %d %d", &total, &nprod, &ncons) != 3) return 0;\n    per_prod = total / nprod;\n    pthread_t p[16], c[16];\n    for (int i = 0; i < nprod; i++) pthread_create(&p[i], NULL, producer, NULL);\n    for (int i = 0; i < ncons; i++) pthread_create(&c[i], NULL, consumer, NULL);\n    for (int i = 0; i < nprod; i++) pthread_join(p[i], NULL);\n    for (int i = 0; i < ncons; i++) pthread_join(c[i], NULL);\n    printf("%d\\n", consumed);\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1", input: "100 2 2\n", expected: "100\n" },
-      { name: "样例 2 · 高并发", input: "1000 4 4\n", expected: "1000\n" },
-      { name: "边界 · 单对单", input: "10 1 1\n", expected: "10\n" },
-      { name: "隐藏 · 消费者多于生产者", input: "60 3 8\n", expected: "60\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "16", no: "16", title: "分页地址转换", category: "内存",
+    id: "16", no: "16", title: "分页地址转换", category: "内存·Bonus",
     tags: ["分页", "地址转换"], level: 1,
     brief: "用页表把虚拟地址翻译成物理地址。",
     statement: `<p>给定页大小 <code>PGSIZE</code> 和若干页表项（虚页号 <code>vpn</code> → 物理页号 <code>ppn</code>），把虚拟地址 <code>va</code> 翻译成物理地址。</p>
@@ -309,37 +247,7 @@ const PROBLEMS = [
       { name: "隐藏 · 小页", input: "1024 1\n3 4\n3500\n", expected: "4524\n", hidden: true }
     ]
   },
-
-  {
-    id: "18", no: "18", title: "信号量版生产者消费者", category: "同步",
-    tags: ["信号量", "生产者消费者", "bonus"], level: 3,
-    brief: "用 sem_t 实现有界缓冲区，哨兵值让消费者优雅退出。",
-    statement: `<p>用信号量实现有界缓冲区（容量 8）：<code>empty</code> 初值 CAP，<code>full</code> 初值 0，互斥锁保护缓冲区。</p>
-      <p>生产者生产完自己的份额后直接结束；主函数在 join 完生产者后，往缓冲区里写入 <code>ncons</code> 个值为 <code>-1</code> 的哨兵（同样要先占 empty 空位、再 post full）。<strong>每个消费者取到一个 <code>-1</code> 就退出</strong>，不再投回。最后打印消费者取到的正常 item 总数。</p>`,
-    params: [
-      { name: "empty / full", desc: "同步信号量，初值 CAP / 0" },
-      { name: "m", desc: "保护缓冲区的互斥锁" },
-      { name: "total", desc: "总 item 数" }
-    ],
-    requirements: `<ul><li>生产者：sem_wait(empty) → lock → 写 → unlock → sem_post(full)。</li>
-      <li>消费者：sem_wait(full) → lock → 取 → unlock，取到 -1 就 break（不重投）。</li>
-      <li>信号量的值由<strong>资源数量</strong>决定：empty=CAP、full=0、mutex=1。</li>
-      <li>别把互斥锁的初值设成线程数——那样互斥会失效。</li></ul>`,
-    io: { input: "一行三个整数：total nprod ncons", output: "消费者取到的正常 item 总数" },
-    header: `#define CAP 8\nstatic int buf[CAP], head, tail, consumed, total, nprod, ncons, per_prod;\nstatic sem_t empty, full;\nstatic pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;`,
-    hint: `sem_wait(&empty) 在写之前；sem_post(&full) 在写之后。消费者反过来。`,
-    explanation: `<p>手册里的坑：「信号量的值由资源数量决定，不由变量名决定。<code>mutex=2</code> 两个 wait 后 2→1→0，双方都不阻塞，互斥失效。」</p>
-      <p>还有一个顺序坑：先等资源信号量，再拿保护结构的互斥锁。反过来（抱着 mutex 等 full/empty）会死锁。</p>
-      <p>哨兵机制：主函数写入 ncons 个 -1，每个消费者取到一个就退出；消费者取到 -1 后不再 post empty，也不重投。</p>`,
-    starter: `#include <stdio.h>\n#include <pthread.h>\n#include <semaphore.h>\n\n#define CAP 8\nstatic int buf[CAP], head = 0, tail = 0, consumed = 0;\nstatic int total, nprod, ncons, per_prod;\nstatic sem_t empty, full;\nstatic pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *producer(void *arg) {\n    (void)arg;\n    for (int i = 0; i < per_prod; i++) {\n        /* TODO: 等 empty → lock → 写 buf[tail] → unlock → post full */\n    }\n    return NULL;\n}\n\nvoid *consumer(void *arg) {\n    (void)arg;\n    while (1) {\n        /* TODO: 等 full → lock → 取 buf[head] → unlock\n           若取到 -1：break（不重投）；否则 post empty 且 consumed++ */\n    }\n    return NULL;\n}\n\nint main(void) {\n    if (scanf("%d %d %d", &total, &nprod, &ncons) != 3) return 0;\n    per_prod = total / nprod;\n    sem_init(&empty, 0, CAP);\n    sem_init(&full, 0, 0);\n    pthread_t p[16], c[16];\n    for (int i = 0; i < nprod; i++) pthread_create(&p[i], NULL, producer, NULL);\n    for (int i = 0; i < ncons; i++) pthread_create(&c[i], NULL, consumer, NULL);\n    for (int i = 0; i < nprod; i++) pthread_join(p[i], NULL);\n    /* 投递 ncons 个哨兵：占 empty 空位 → 写 -1 → post full */\n    for (int i = 0; i < ncons; i++) {\n        sem_wait(&empty);\n        pthread_mutex_lock(&m);\n        buf[tail] = -1;\n        tail = (tail + 1) % CAP;\n        pthread_mutex_unlock(&m);\n        sem_post(&full);\n    }\n    for (int i = 0; i < ncons; i++) pthread_join(c[i], NULL);\n    printf("%d\\n", consumed);\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n#include <pthread.h>\n#include <semaphore.h>\n\n#define CAP 8\nstatic int buf[CAP], head = 0, tail = 0, consumed = 0;\nstatic int total, nprod, ncons, per_prod;\nstatic sem_t empty, full;\nstatic pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *producer(void *arg) {\n    (void)arg;\n    for (int i = 0; i < per_prod; i++) {\n        sem_wait(&empty);\n        pthread_mutex_lock(&m);\n        buf[tail] = 1;\n        tail = (tail + 1) % CAP;\n        pthread_mutex_unlock(&m);\n        sem_post(&full);\n    }\n    return NULL;\n}\n\nvoid *consumer(void *arg) {\n    (void)arg;\n    while (1) {\n        sem_wait(&full);\n        pthread_mutex_lock(&m);\n        int item = buf[head];\n        head = (head + 1) % CAP;\n        pthread_mutex_unlock(&m);\n        if (item == -1) break;\n        sem_post(&empty);\n        consumed++;\n    }\n    return NULL;\n}\n\nint main(void) {\n    if (scanf("%d %d %d", &total, &nprod, &ncons) != 3) return 0;\n    per_prod = total / nprod;\n    sem_init(&empty, 0, CAP);\n    sem_init(&full, 0, 0);\n    pthread_t p[16], c[16];\n    for (int i = 0; i < nprod; i++) pthread_create(&p[i], NULL, producer, NULL);\n    for (int i = 0; i < ncons; i++) pthread_create(&c[i], NULL, consumer, NULL);\n    for (int i = 0; i < nprod; i++) pthread_join(p[i], NULL);\n    /* 投递哨兵 */\n    for (int i = 0; i < ncons; i++) {\n        sem_wait(&empty);\n        pthread_mutex_lock(&m);\n        buf[tail] = -1;\n        tail = (tail + 1) % CAP;\n        pthread_mutex_unlock(&m);\n        sem_post(&full);\n    }\n    for (int i = 0; i < ncons; i++) pthread_join(c[i], NULL);\n    printf("%d\\n", consumed);\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1", input: "100 2 2\n", expected: "100\n" },
-      { name: "样例 2", input: "1000 4 4\n", expected: "1000\n" },
-      { name: "边界 · 消费者多于生产者", input: "60 3 8\n", expected: "60\n" },
-      { name: "隐藏 · 单对单", input: "10 1 1\n", expected: "10\n", hidden: true }
-    ]
-  }
+
 ];
 
 if (typeof module !== "undefined") module.exports = PROBLEMS;
