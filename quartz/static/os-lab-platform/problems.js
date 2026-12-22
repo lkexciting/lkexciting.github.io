@@ -1,4 +1,4 @@
-/* OS 上机考试复习题库 —— 18 道纯 C 编程题
+/* OS 上机考试复习题库 —— 11 道纯 C 编程题（按老师 2026-12-22 新范围：调度算法 + 内存地址翻译 + 同步）
  * 每题格式：starter(待补全) + solution(可编译参考) + tests(stdin/expected)
  * 编译: gcc -std=gnu11 -O2 -Wall -Wextra -pthread
  */
@@ -30,36 +30,6 @@ const PROBLEMS = [
       { name: "边界 · 起点贴尾", input: "4095 4096 4096\n", expected: "1\n" },
       { name: "边界 · 空区间", input: "7 7 4096\n", expected: "0\n" },
       { name: "隐藏 · 跨三页", input: "0 8193 4096\n", expected: "3\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq02", no: "02", title: "分配连续空闲页", category: "内存",
-    tags: ["分配器", "首次适应"], level: 2,
-    brief: "在一串页框状态里找第一段连续 k 个空闲页。",
-    statement: `<p>有 <code>n</code> 个页框，用一个由 <code>'0'/'1'</code> 组成的字符串表示状态：<code>'1'</code> 表示空闲，<code>'0'</code> 表示已占用。</p>
-      <p>实现首次适应（first-fit）：返回<strong>最靠前</strong>的、连续 <code>k</code> 个空闲页的起始下标；找不到返回 <code>-1</code>。</p>`,
-    params: [
-      { name: "free_page[]", desc: "长度 n，元素 1=空闲、0=占用" },
-      { name: "n", desc: "页框总数" },
-      { name: "k", desc: "需要的连续页数" }
-    ],
-    requirements: `<ul><li>实现 <code>int alloc_contig(const int *free_page, int n, int k)</code>。</li>
-      <li>扫描时注意边界：跑到 <code>i + k &lt;= n</code> 就够了，别越界。</li>
-      <li>找到就立刻返回，保证是最靠前的起点。</li></ul>`,
-    io: { input: "第一行 n k；第二行长度 n 的 01 字符串", output: "起始下标或 -1" },
-    header: `/* free_page[i] == 1 表示第 i 页空闲 */\nint alloc_contig(const int *free_page, int n, int k);`,
-    hint: `双重循环：外层枚举起点 i，内层检查 free_page[i..i+k-1] 是否全为 1。`,
-    explanation: `<p>这是伙伴系统/连续分配题的简化版。真正的内核分配器会在空闲链表或 buddy 的 <code>free_list[order]</code> 上找，但「从低地址往高地址找第一段满足条件的」这个思路是一样的。</p>
-      <p>高频翻车点：循环上界写成 <code>i &lt; n</code> 然后在内层读 <code>free_page[i+k-1]</code>，当 <code>i</code> 接近 <code>n</code> 时越界。</p>`,
-    starter: `#include <stdio.h>\n\n/* 返回连续 k 个空闲页的起始下标，找不到返回 -1 */\nint alloc_contig(const int *free_page, int n, int k) {\n    /* TODO: 在这里实现 */\n    return -1;\n}\n\nint main(void) {\n    int n, k, i;\n    if (scanf("%d %d", &n, &k) != 2) return 0;\n    int free_page[64];\n    char s[128];\n    scanf("%s", s);\n    for (i = 0; i < n; i++) free_page[i] = s[i] - '0';\n    printf("%d\\n", alloc_contig(free_page, n, k));\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n\nint alloc_contig(const int *free_page, int n, int k) {\n    if (k <= 0) return 0;\n    for (int i = 0; i + k <= n; i++) {\n        int ok = 1;\n        for (int j = 0; j < k; j++) {\n            if (!free_page[i + j]) { ok = 0; break; }\n        }\n        if (ok) return i;\n    }\n    return -1;\n}\n\nint main(void) {\n    int n, k, i;\n    if (scanf("%d %d", &n, &k) != 2) return 0;\n    int free_page[64];\n    char s[128];\n    scanf("%s", s);\n    for (i = 0; i < n; i++) free_page[i] = s[i] - '0';\n    printf("%d\\n", alloc_contig(free_page, n, k));\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1", input: "6 3\n111111\n", expected: "0\n" },
-      { name: "样例 2", input: "6 3\n101110\n", expected: "2\n" },
-      { name: "边界 · 不够连续", input: "6 3\n101010\n", expected: "-1\n" },
-      { name: "边界 · 全占用", input: "6 1\n000000\n", expected: "-1\n" },
-      { name: "隐藏 · 整段分配", input: "6 6\n111111\n", expected: "0\n", hidden: true }
     ]
   },
 
@@ -148,178 +118,6 @@ const PROBLEMS = [
       { name: "边界 · 首页无 V", input: "3 2\n0 7 7\n", expected: "0\n" },
       { name: "边界 · 要求 W", input: "2 4\n3 7\n", expected: "0\n" },
       { name: "隐藏 · 多位权限", input: "2 6\n7 6\n", expected: "1\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq06", no: "06", title: "插入和查找虚拟内存区间", category: "内存",
-    tags: ["VMA", "链表", "高频"], level: 4,
-    brief: "按起点有序插入 VMA 区间，再按地址查找所属区间。",
-    statement: `<p>进程的虚存空间由若干个<strong>互不重叠</strong>的区间（VMA）组成，按起点 <code>lo</code> 从小到大排成双向链表。<code>[lo, hi)</code> 是半开区间。</p>
-      <p>实现两个函数：</p>
-      <ul><li><code>insert(&amp;head, x)</code>：调用者已准备好节点 <code>x</code>（尚未入链），你负责把它插进链表。<code>x-&gt;prev</code> / <code>x-&gt;next</code> 可用来暂存前后邻居。成功返回 1，失败返回 0 且<strong>不能改链表</strong>。</li>
-      <li><code>find_area(head, addr)</code>：返回包含 <code>addr</code> 的节点，即满足 <code>lo &lt;= addr &amp;&amp; addr &lt; hi</code>；找不到返回 <code>NULL</code>。</li></ul>
-      <p>失败条件：空参数、<code>lo &lt; 0</code>、<code>hi &gt; LIMIT</code>、<code>lo &gt;= hi</code>、与已有区间重叠。<strong>相邻不算重叠</strong>：<code>[0,10)</code> 和 <code>[10,20)</code> 可以同时存在。</p>`,
-    params: [
-      { name: "head", desc: "链表头指针的地址（插入可能改头）" },
-      { name: "x", desc: "待插入节点，区间 [x->lo, x->hi)" },
-      { name: "addr", desc: "查找的目标地址" }
-    ],
-    requirements: `<ul><li>链表始终按 <code>lo</code> 升序。</li>
-      <li>插入失败时返回 0 且不修改链表（调用方会 free 掉 x）。</li>
-      <li>相邻区间保留为两段，不要合并。</li>
-      <li><code>find_area</code> 找不到返回 <code>NULL</code>，别返回头节点兜底。</li></ul>`,
-    io: { input: "多行的操作：I lo hi（插入）/ F addr（查找）/ P（打印链表）", output: "I→true/false；F→lo hi 或 NULL；P→每行一个 lo hi" },
-    header: `#define LIMIT 100\ntypedef struct vma {\n    int lo, hi;\n    struct vma *prev, *next;\n} vma_t;\n\nint insert(vma_t **head, vma_t *x);\nvma_t *find_area(vma_t *h, int addr);`,
-    hint: `先遍历找到第一个 lo >= x->lo 的节点 cur，prev 是它前一个。检查 prev->hi > x->lo 或 x->hi > cur->lo 则重叠。`,
-    explanation: `<p>这是上机题里最典型的「VMA 链表管理」。三个采分点：</p>
-      <ol><li><strong>半开区间</strong>：重叠判定是 <code>prev-&gt;hi &gt; x-&gt;lo</code> 和 <code>x-&gt;hi &gt; cur-&gt;lo</code>，用 <code>&gt;</code> 而不是 <code>&gt;=</code>，相邻才算合法。</li>
-      <li><strong>改头要传二级指针</strong>：新节点可能排第一，必须 <code>*head = x</code>。</li>
-      <li><strong>失败不改链</strong>：先完成所有检查再挂链，不要边找边改。</li></ol>
-      <p><code>find_area</code> 很短，但别忘 <code>addr &lt; hi</code> 这一半——只判 <code>lo &lt;= addr</code> 会把区间后面的地址也算进来。</p>`,
-    starter: `#include <stdio.h>\n#include <stdlib.h>\n\n#define LIMIT 100\n\ntypedef struct vma {\n    int lo, hi;\n    struct vma *prev, *next;\n} vma_t;\n\n/* 按 lo 升序插入，区间不可重叠（相邻允许）；失败返回 0 且不改链表 */\nint insert(vma_t **head, vma_t *x) {\n    /* TODO: 用 x->prev / x->next 暂存前后邻居 */\n    return 0;\n}\n\n/* 返回包含 addr 的节点（lo <= addr < hi），找不到返回 NULL */\nvma_t *find_area(vma_t *h, int addr) {\n    /* TODO: 在这里实现 */\n    return NULL;\n}\n\nint main(void) {\n    vma_t *head = NULL;\n    char op;\n    while (scanf(" %c", &op) == 1) {\n        if (op == 'I') {\n            int lo, hi;\n            scanf("%d %d", &lo, &hi);\n            vma_t *x = (vma_t *)calloc(1, sizeof(vma_t));\n            x->lo = lo; x->hi = hi;\n            if (!insert(&head, x)) { free(x); printf("false\\n"); }\n            else printf("true\\n");\n        } else if (op == 'F') {\n            int a; scanf("%d", &a);\n            vma_t *r = find_area(head, a);\n            if (r) printf("%d %d\\n", r->lo, r->hi);\n            else printf("NULL\\n");\n        } else if (op == 'P') {\n            for (vma_t *p = head; p; p = p->next)\n                printf("%d %d\\n", p->lo, p->hi);\n        }\n    }\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n#include <stdlib.h>\n\n#define LIMIT 100\n\ntypedef struct vma {\n    int lo, hi;\n    struct vma *prev, *next;\n} vma_t;\n\nint insert(vma_t **head, vma_t *x) {\n    if (!head || !x) return 0;\n    if (x->lo < 0 || x->hi > LIMIT || x->lo >= x->hi) return 0;\n\n    vma_t *prev = NULL, *cur = *head;\n    while (cur && cur->lo < x->lo) { prev = cur; cur = cur->next; }\n\n    if (prev && x->lo < prev->hi) return 0;\n    if (cur && x->hi > cur->lo) return 0;\n\n    x->prev = prev;\n    x->next = cur;\n    if (prev) prev->next = x; else *head = x;\n    if (cur) cur->prev = x;\n    return 1;\n}\n\nvma_t *find_area(vma_t *h, int addr) {\n    for (vma_t *p = h; p; p = p->next)\n        if (p->lo <= addr && addr < p->hi) return p;\n    return NULL;\n}\n\nint main(void) {\n    vma_t *head = NULL;\n    char op;\n    while (scanf(" %c", &op) == 1) {\n        if (op == 'I') {\n            int lo, hi;\n            scanf("%d %d", &lo, &hi);\n            vma_t *x = (vma_t *)calloc(1, sizeof(vma_t));\n            x->lo = lo; x->hi = hi;\n            if (!insert(&head, x)) { free(x); printf("false\\n"); }\n            else printf("true\\n");\n        } else if (op == 'F') {\n            int a; scanf("%d", &a);\n            vma_t *r = find_area(head, a);\n            if (r) printf("%d %d\\n", r->lo, r->hi);\n            else printf("NULL\\n");\n        } else if (op == 'P') {\n            for (vma_t *p = head; p; p = p->next)\n                printf("%d %d\\n", p->lo, p->hi);\n        }\n    }\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1 · 相邻区间", input: "I 0 10\nI 20 30\nI 10 20\nP\nF 15\nF 10\nF 30\nF 5\n", expected: "true\ntrue\ntrue\n0 10\n10 20\n20 30\n10 20\n10 20\nNULL\n0 10\n" },
-      { name: "样例 2 · 重叠被拒", input: "I 0 10\nI 5 15\nP\n", expected: "true\nfalse\n0 10\n" },
-      { name: "边界 · 非法参数", input: "I 10 10\nI 0 101\nI -1 5\nP\n", expected: "false\nfalse\nfalse\n" },
-      { name: "隐藏 · 乱序插入", input: "I 20 30\nI 10 20\nI 0 10\nP\n", expected: "true\ntrue\ntrue\n0 10\n10 20\n20 30\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq07", no: "07", title: "把文件内容装入一页", category: "内存",
-    tags: ["缺页", "文件映射"], level: 3,
-    brief: "缺页时按 VMA 内偏移计算文件偏移，拷内容到新页。",
-    statement: `<p>文件映射的 VMA 发生缺页时，要把文件的对应内容拷进新分配的物理页。记：</p>
-      <ul><li><code>off = va - vm_start</code>：出错地址在 VMA 内的偏移</li>
-      <li><code>file_start = vm_pgoff + off</code>：对应的文件偏移</li>
-      <li><code>file_end = min(file_start + PGSIZE, vm_pgoff + vm_filesz)</code></li></ul>
-      <p>把 <code>file[file_start .. file_end)</code> 拷到页的偏移 0 处，页内其余字节填 <code>'.'</code>。若 <code>file_start &gt;= vm_pgoff + vm_filesz</code>，整页都是零（BSS），全填 <code>'.'</code>。</p>`,
-    params: [
-      { name: "va", desc: "出错的虚拟地址" },
-      { name: "vm_start", desc: "VMA 起始地址" },
-      { name: "vm_pgoff", desc: "VMA 的文件偏移" },
-      { name: "vm_filesz", desc: "文件映射长度" },
-      { name: "file", desc: "文件内容字符串" }
-    ],
-    requirements: `<ul><li>实现 <code>void load_page(char *page, int pgsize, int va, int vm_start, int vm_pgoff, int vm_filesz, const char *file)</code>。</li>
-      <li>先 memset 整页为 <code>'.'</code>，再拷有效区间。</li>
-      <li>注意截断：文件末尾不足一页时只拷剩下的部分。</li></ul>`,
-    io: { input: "第一行 va vm_start vm_pgoff vm_filesz pgsize（十进制）；第二行文件内容字符串", output: "长度为 pgsize 的页内容字符串" },
-    header: `#include <stdint.h>\n/* 把文件覆盖 va 所在页的内容拷到 page，其余填 '.' */\nvoid load_page(char *page, int pgsize, int va, int vm_start,\n               int vm_pgoff, int vm_filesz, const char *file);`,
-    hint: `file_start = vm_pgoff + (va - vm_start)；别从 va 直接当文件偏移用。`,
-    explanation: `<p>这是 Lab5 真实踩过的坑：一开始写 <code>memcpy(pa, _sramdisk + bad_addr, ...)</code>，结果页内前面全是 0 → 取指时 Illegal Instruction。正确做法是按「页在 VMA 里的偏移」算文件偏移，拷到新页的 offset 0。</p>
-      <p>手册里强调的截断逻辑：<code>if (file_end &gt; vm_pgoff + vm_filesz) file_end = vm_pgoff + vm_filesz;</code>，超出部分是 BSS，保持为 0（本题用 <code>'.'</code> 表示）。</p>`,
-    starter: `#include <stdio.h>\n#include <string.h>\n\n/* 把文件 VMA 中覆盖 va 所在页的内容拷到 page；其余字节填 '.' */\nvoid load_page(char *page, int pgsize, int va, int vm_start,\n               int vm_pgoff, int vm_filesz, const char *file) {\n    /* TODO: 在这里实现 */\n}\n\nint main(void) {\n    int va, vs, po, fsz, ps;\n    char file[256];\n    if (scanf("%d %d %d %d %d", &va, &vs, &po, &fsz, &ps) != 5) return 0;\n    scanf("%s", file);\n    char page[64];\n    load_page(page, ps, va, vs, po, fsz, file);\n    page[ps] = '\\0';\n    printf("%s\\n", page);\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n#include <string.h>\n\nvoid load_page(char *page, int pgsize, int va, int vm_start,\n               int vm_pgoff, int vm_filesz, const char *file) {\n    memset(page, '.', (size_t)pgsize);\n    int off = va - vm_start;\n    int fs = vm_pgoff + off;\n    int limit = vm_pgoff + vm_filesz;\n    int fe = fs + pgsize;\n    if (fe > limit) fe = limit;\n    if (fs < limit && fe > fs)\n        memcpy(page, file + fs, (size_t)(fe - fs));\n}\n\nint main(void) {\n    int va, vs, po, fsz, ps;\n    char file[256];\n    if (scanf("%d %d %d %d %d", &va, &vs, &po, &fsz, &ps) != 5) return 0;\n    scanf("%s", file);\n    char page[64];\n    load_page(page, ps, va, vs, po, fsz, file);\n    page[ps] = '\\0';\n    printf("%s\\n", page);\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1 · 文件够长", input: "8192 8192 0 5 8\nABCDE\n", expected: "ABCDE...\n" },
-      { name: "样例 2 · 超出文件范围", input: "12288 8192 0 10 4\n0123456789\n", expected: "....\n" },
-      { name: "样例 3 · 有文件偏移", input: "8192 8192 2 6 4\n0123456789\n", expected: "2345\n" },
-      { name: "边界 · 空文件", input: "8192 8192 0 0 4\nX\n", expected: "....\n" },
-      { name: "隐藏 · 文件末尾截断", input: "8192 8192 0 3 8\nABC\n", expected: "ABC.....\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq08", no: "08", title: "判断缺页后该做什么", category: "内存",
-    tags: ["缺页", "权限"], level: 2,
-    brief: "根据 VMA、权限和页表状态决定 KILL / MAP / RETRY。",
-    statement: `<p>发生缺页异常时，内核要依次判断：</p>
-      <ol><li>地址不在任何 VMA 内 → <code>KILL</code>（非法访问）</li>
-      <li>访问类型不被 VMA 权限允许 → <code>KILL</code></li>
-      <li>页表项已经存在（present=1）→ <code>RETRY</code>（可能是竞争，重新执行）</li>
-      <li>其余情况 → <code>MAP</code>（分配页并建立映射）</li></ol>
-      <p>权限位：<code>R=1, W=2, X=4</code>；访问类型用 <code>'r'/'w'/'x'</code> 表示。</p>`,
-    params: [
-      { name: "bad", desc: "出错地址" },
-      { name: "vs, ve", desc: "VMA 区间 [vs, ve)" },
-      { name: "perm", desc: "VMA 权限位" },
-      { name: "present", desc: "页表项是否已存在" },
-      { name: "acc", desc: "访问类型 r/w/x" }
-    ],
-    requirements: `<ul><li>实现 <code>const char *fault_action(int bad, int vs, int ve, int perm, int present, char acc)</code>。</li>
-      <li>按上面的顺序判断，顺序不能换。</li>
-      <li>返回字符串字面量即可：<code>"KILL"</code> / <code>"MAP"</code> / <code>"RETRY"</code>。</li></ul>`,
-    io: { input: "一行：bad vs ve perm present acc", output: "KILL / MAP / RETRY" },
-    header: `#include <stdint.h>\n/* R=1, W=2, X=4 */\nconst char *fault_action(int bad, int vs, int ve, int perm,\n                         int present, char acc);`,
-    hint: `先用 bad < vs || bad >= ve 判越界，再把 acc 映射到对应的权限位。`,
-    explanation: `<p>手册里缺页处理的第 2、3 步：「<code>vma = find_vma(...)</code> 找不到就报错停机，别继续」以及「检查权限，不符则 fault」。本题把它浓缩成一个决策函数。</p>
-      <p>很多同学漏掉 present 判断——多线程下另一个线程可能已经映射好了，这时候应该 RETRY 而不是重复分配，否则会造成内存泄漏。</p>`,
-    starter: `#include <stdio.h>\n\n/* 返回 "KILL" / "MAP" / "RETRY" */\nconst char *fault_action(int bad, int vs, int ve, int perm,\n                         int present, char acc) {\n    /* TODO: 在这里实现 */\n    return "KILL";\n}\n\nint main(void) {\n    int bad, vs, ve, perm, present;\n    char acc;\n    if (scanf("%d %d %d %d %d %c", &bad, &vs, &ve, &perm, &present, &acc) != 6)\n        return 0;\n    printf("%s\\n", fault_action(bad, vs, ve, perm, present, acc));\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n\nconst char *fault_action(int bad, int vs, int ve, int perm,\n                         int present, char acc) {\n    if (bad < vs || bad >= ve) return "KILL";\n    int need = (acc == 'r') ? 1 : (acc == 'w') ? 2 : 4;\n    if ((perm & need) == 0) return "KILL";\n    if (present) return "RETRY";\n    return "MAP";\n}\n\nint main(void) {\n    int bad, vs, ve, perm, present;\n    char acc;\n    if (scanf("%d %d %d %d %d %c", &bad, &vs, &ve, &perm, &present, &acc) != 6)\n        return 0;\n    printf("%s\\n", fault_action(bad, vs, ve, perm, present, acc));\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1 · 正常缺页", input: "100 0 4096 7 0 r\n", expected: "MAP\n" },
-      { name: "样例 2 · 已映射", input: "100 0 4096 7 1 r\n", expected: "RETRY\n" },
-      { name: "边界 · 越界地址", input: "5000 0 4096 7 0 r\n", expected: "KILL\n" },
-      { name: "边界 · 缺执行权限", input: "100 0 4096 3 0 x\n", expected: "KILL\n" },
-      { name: "隐藏 · 缺写权限", input: "100 0 4096 5 0 w\n", expected: "KILL\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq09", no: "09", title: "用 CLOCK 选择淘汰页", category: "内存",
-    tags: ["页面置换", "CLOCK"], level: 3,
-    brief: "二次机会算法：扫到 use=1 就清零继续，use=0 就淘汰。",
-    statement: `<p>CLOCK（二次机会）是 LRU 的近似实现。有 <code>n</code> 个页框，每个有一个 use 位和一个时钟指针 <code>hand</code>。</p>
-      <p>选牺牲页的过程：从 <code>hand</code> 开始环形扫描——若 <code>use[i]==1</code>，把它清 0，<code>hand</code> 前进一格继续；若 <code>use[i]==0</code>，<strong>i 就是牺牲页</strong>，选完后 <code>hand</code> 前进一格。</p>
-      <p>输出牺牲页下标，以及新的 <code>hand</code> 位置。</p>`,
-    params: [
-      { name: "n", desc: "页框数" },
-      { name: "use[]", desc: "各页框的 use 位" },
-      { name: "hand", desc: "时钟指针初始位置" }
-    ],
-    requirements: `<ul><li>实现 <code>int clock_victim(int n, int *use, int *phand)</code>。</li>
-      <li>返回牺牲页下标，并通过 <code>*phand</code> 回传新的指针位置。</li>
-      <li>扫描时记得把经过的 <code>use=1</code> 清零。</li>
-      <li>环形前进用 <code>(i+1) % n</code>。</li></ul>`,
-    io: { input: "第一行 n hand；第二行 n 个 0/1", output: "牺牲页下标 新 hand" },
-    header: `/* 返回牺牲页下标，并更新 *phand */\nint clock_victim(int n, int *use, int *phand);`,
-    hint: `while (1) { if (use[h] == 0) break; use[h] = 0; h = (h+1) % n; }`,
-    explanation: `<p>CLOCK 的手册描述：「用一个 use 位环形扫描，遇到 use=1 就清 0 并跳过，遇到 use=0 就淘汰」。</p>
-      <p>注意「选完后 hand 还要再前进一格」——这是最常漏的一步。另外循环最多转两圈必然会碰到 0（因为第一圈把 1 都清了），所以不会死循环。</p>`,
-    starter: `#include <stdio.h>\n\n/* 返回牺牲页下标，并通过 phand 回传新的 hand */\nint clock_victim(int n, int *use, int *phand) {\n    /* TODO: 在这里实现 */\n    return 0;\n}\n\nint main(void) {\n    int n, hand, use[16], i;\n    if (scanf("%d %d", &n, &hand) != 2) return 0;\n    for (i = 0; i < n; i++) scanf("%d", &use[i]);\n    int v = clock_victim(n, use, &hand);\n    printf("%d %d\\n", v, hand);\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n\nint clock_victim(int n, int *use, int *phand) {\n    int h = *phand;\n    while (1) {\n        if (use[h] == 0) break;\n        use[h] = 0;\n        h = (h + 1) % n;\n    }\n    int victim = h;\n    *phand = (h + 1) % n;\n    return victim;\n}\n\nint main(void) {\n    int n, hand, use[16], i;\n    if (scanf("%d %d", &n, &hand) != 2) return 0;\n    for (i = 0; i < n; i++) scanf("%d", &use[i]);\n    int v = clock_victim(n, use, &hand);\n    printf("%d %d\\n", v, hand);\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1 · 全 1 转一圈", input: "3 0\n1 1 1\n", expected: "0 1\n" },
-      { name: "样例 2 · 立即淘汰", input: "3 0\n0 1 1\n", expected: "0 1\n" },
-      { name: "样例 3 · 跨过末尾", input: "4 2\n1 0 1 0\n", expected: "3 0\n" },
-      { name: "隐藏 · 指针在中间", input: "2 1\n1 1\n", expected: "1 0\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq10", no: "10", title: "FIFO / LRU / OPT 缺页次数", category: "内存",
-    tags: ["页面置换", "必考"], level: 3,
-    brief: "三种置换算法一次写全，输出各自的缺页次数。",
-    statement: `<p>给定访问串和帧数，分别用 <strong>FIFO</strong>、<strong>LRU</strong>、<strong>OPT</strong> 计算缺页次数，按这个顺序输出三个数。</p>
-      <ul><li>FIFO：淘汰最早进入内存的页（队列头）。</li>
-      <li>LRU：淘汰最久没被访问的页。</li>
-      <li>OPT：向前看，淘汰「最晚才会再用到」或「永不再用」的页。</li></ul>`,
-    params: [
-      { name: "ref[]", desc: "访问串" },
-      { name: "m", desc: "访问串长度" },
-      { name: "n", desc: "内存帧数" }
-    ],
-    requirements: `<ul><li>实现三个函数，各返回缺页次数。</li>
-      <li>命中时不增加缺页次数；首次载入算缺页。</li>
-      <li>OPT 需要扫描未来访问串，注意「永不再用」优先淘汰。</li></ul>`,
-    io: { input: "第一行 n m；第二行 m 个页号", output: "一行三个整数：FIFO LRU OPT" },
-    header: `int fifo(int *ref, int m, int n);\nint lru(int *ref, int m, int n);\nint opt(int *ref, int m, int n);`,
-    hint: `经典自测数据：帧数 3，访问串 1 2 3 4 1 2 5 1 2 3 4 5 → FIFO=9, LRU=10, OPT=7。`,
-    explanation: `<p>手册里给了可以直接默写的三段代码。要记牢的坑：</p>
-      <ul><li>FIFO 队列：帧满时淘汰 <code>head</code>，然后 head 和 tail 都要前进，别只动一个。</li>
-      <li>LRU：用 <code>last[]</code> 记录每次访问的时刻，淘汰时找 <code>last</code> 最小的；命中时也要更新 <code>last</code>。</li>
-      <li>OPT：对每个驻留页向后找下一次出现的位置，找不到（永不再用）就立刻淘汰；否则淘汰 <code>next</code> 最大的。</li></ul>`,
-    starter: `#include <stdio.h>\n\n/* FIFO 缺页次数 */\nint fifo(int *ref, int m, int n) {\n    /* TODO */\n    return 0;\n}\n\n/* LRU 缺页次数 */\nint lru(int *ref, int m, int n) {\n    /* TODO */\n    return 0;\n}\n\n/* OPT 缺页次数 */\nint opt(int *ref, int m, int n) {\n    /* TODO */\n    return 0;\n}\n\nint main(void) {\n    int n, m, ref[128], i;\n    if (scanf("%d %d", &n, &m) != 2) return 0;\n    for (i = 0; i < m; i++) scanf("%d", &ref[i]);\n    printf("%d %d %d\\n", fifo(ref, m, n), lru(ref, m, n), opt(ref, m, n));\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n\nint contains(int *a, int cnt, int x) {\n    for (int i = 0; i < cnt; i++) if (a[i] == x) return 1;\n    return 0;\n}\n\nint fifo(int *ref, int m, int n) {\n    int q[64], head = 0, tail = 0, cnt = 0, faults = 0;\n    for (int i = 0; i < m; i++) {\n        int x = ref[i];\n        if (contains(q, cnt, x)) continue;\n        faults++;\n        if (cnt < n) { q[tail] = x; tail = (tail + 1) % n; cnt++; }\n        else { q[tail] = x; tail = (tail + 1) % n; head = (head + 1) % n; }\n    }\n    return faults;\n}\n\nint lru(int *ref, int m, int n) {\n    int pages[64], last[64], cnt = 0, faults = 0;\n    for (int t = 0; t < m; t++) {\n        int x = ref[t], hit = -1;\n        for (int k = 0; k < cnt; k++) if (pages[k] == x) { hit = k; break; }\n        if (hit >= 0) { last[hit] = t; continue; }\n        faults++;\n        if (cnt < n) { pages[cnt] = x; last[cnt] = t; cnt++; }\n        else {\n            int v = 0;\n            for (int k = 1; k < n; k++) if (last[k] < last[v]) v = k;\n            pages[v] = x; last[v] = t;\n        }\n    }\n    return faults;\n}\n\nint opt(int *ref, int m, int n) {\n    int pages[64], cnt = 0, faults = 0;\n    for (int i = 0; i < m; i++) {\n        int x = ref[i];\n        if (contains(pages, cnt, x)) continue;\n        faults++;\n        if (cnt < n) { pages[cnt++] = x; continue; }\n        int victim = -1, farthest = -1;\n        for (int k = 0; k < n; k++) {\n            int next = -1;\n            for (int j = i + 1; j < m; j++)\n                if (ref[j] == pages[k]) { next = j; break; }\n            if (next == -1) { victim = k; break; }\n            if (next > farthest) { farthest = next; victim = k; }\n        }\n        pages[victim] = x;\n    }\n    return faults;\n}\n\nint main(void) {\n    int n, m, ref[128], i;\n    if (scanf("%d %d", &n, &m) != 2) return 0;\n    for (i = 0; i < m; i++) scanf("%d", &ref[i]);\n    printf("%d %d %d\\n", fifo(ref, m, n), lru(ref, m, n), opt(ref, m, n));\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1 · 经典题", input: "3 12\n1 2 3 4 1 2 5 1 2 3 4 5\n", expected: "9 10 7\n" },
-      { name: "样例 2 · 全不命中", input: "3 4\n1 2 3 4\n", expected: "4 4 4\n" },
-      { name: "边界 · 两帧交替", input: "2 6\n1 2 1 2 1 2\n", expected: "2 2 2\n" },
-      { name: "边界 · 单帧", input: "1 4\n1 2 3 4\n", expected: "4 4 4\n" },
-      { name: "隐藏 · 全命中", input: "3 5\n1 1 1 1 1\n", expected: "1 1 1\n", hidden: true }
     ]
   },
 
@@ -509,35 +307,6 @@ const PROBLEMS = [
       { name: "样例 2 · 未映射", input: "4096 2\n0 5\n1 7\n20000\n", expected: "FAULT\n" },
       { name: "边界 · 偏移为 0", input: "4096 1\n2 9\n8192\n", expected: "36864\n" },
       { name: "隐藏 · 小页", input: "1024 1\n3 4\n3500\n", expected: "4524\n", hidden: true }
-    ]
-  },
-
-  {
-    id: "eq17", no: "17", title: "伙伴系统：求伙伴地址", category: "内存",
-    tags: ["buddy", "位运算"], level: 2,
-    brief: "用异或一步求出给定块的伙伴地址。",
-    statement: `<p>伙伴系统里，阶为 <code>order</code> 的块大小是 <code>2^order</code>。互为伙伴的两个块地址只差一个 bit：</p>
-      <p><code>buddy = addr ^ (1 &lt;&lt; (order + 1))</code></p>
-      <p>输入地址和阶（地址用十六进制），输出伙伴地址的十六进制（小写，无 <code>0x</code>）。</p>`,
-    params: [
-      { name: "addr", desc: "块起始地址" },
-      { name: "order", desc: "块的阶" }
-    ],
-    requirements: `<ul><li>实现 <code>unsigned long long buddy_addr(unsigned long long addr, int order)</code>。</li>
-      <li>必须用 <code>1ULL</code> 防止 32 位溢出。</li>
-      <li>输出小写十六进制，不带前缀。</li></ul>`,
-    io: { input: "一行：addr order（addr 为十六进制）", output: "伙伴地址的十六进制" },
-    header: `unsigned long long buddy_addr(unsigned long long addr, int order);`,
-    hint: `直接 return addr ^ (1ULL << (order + 1));`,
-    explanation: `<p>手册伙伴系统的三个公式之一：「两个互为伙伴的块地址只差 <code>1 &lt;&lt; (order+1)</code>」。用异或而不是加减，是因为伙伴关系是<strong>对称</strong>的：<code>buddy(buddy(x)) == x</code>。</p>
-      <p>释放后的合并流程：<code>while (伙伴空闲 &amp;&amp; order &lt; MAX) { 摘掉伙伴; order++; }</code>，本题只考最核心的伙伴地址计算。</p>`,
-    starter: `#include <stdio.h>\n\n/* 返回 addr 对应 order 阶块的伙伴地址 */\nunsigned long long buddy_addr(unsigned long long addr, int order) {\n    /* TODO: 在这里实现 */\n    return 0;\n}\n\nint main(void) {\n    unsigned long long a;\n    int o;\n    if (scanf("%llx %d", &a, &o) != 2) return 0;\n    printf("%llx\\n", buddy_addr(a, o));\n    return 0;\n}\n`,
-    solution: `#include <stdio.h>\n\nunsigned long long buddy_addr(unsigned long long addr, int order) {\n    return addr ^ (1ULL << (order + 1));\n}\n\nint main(void) {\n    unsigned long long a;\n    int o;\n    if (scanf("%llx %d", &a, &o) != 2) return 0;\n    printf("%llx\\n", buddy_addr(a, o));\n    return 0;\n}\n`,
-    tests: [
-      { name: "样例 1", input: "1000 2\n", expected: "1008\n" },
-      { name: "样例 2 · 对称性", input: "1008 2\n", expected: "1000\n" },
-      { name: "样例 3 · 高阶", input: "2000 5\n", expected: "2040\n" },
-      { name: "隐藏 · order 0", input: "3000 0\n", expected: "3002\n", hidden: true }
     ]
   },
 
