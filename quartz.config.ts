@@ -86,6 +86,7 @@ const config: QuartzConfig = {
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
+      Plugin.OsLabPlatform(),
       // Comment out CustomOgImages to speed up build time
 
     ],

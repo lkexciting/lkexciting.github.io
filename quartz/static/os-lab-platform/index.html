@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS 上机考试复习 · 编程练习</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">&gt;_</span>
+    <span class="brand-text">OS Lab <em>上机考试复习</em></span>
+  </div>
+  <nav class="main-tabs">
+    <button class="main-tab active" data-view="practice">编程练习</button>
+    <button class="main-tab" data-view="handbook">复习手册</button>
+  </nav>
+  <div class="top-right">
+    <span class="progress-chip" id="progressChip">0 / 18</span>
+    <span class="server-dot" id="serverDot" title="后端状态">●</span>
+  </div>
+</header>
+
+<!-- ============ 编程练习视图 ============ -->
+<div class="app" id="practiceView">
+  <!-- 左：练习列表 -->
+  <aside class="sidebar">
+    <div class="side-head">
+      <div class="side-title">全部练习 <span id="sideCount">0 / 18</span></div>
+      <input type="text" id="searchBox" placeholder="搜索题号、题名或知识点" autocomplete="off">
+    </div>
+    <div class="side-progress"><div class="bar"><div class="bar-fill" id="progressBar"></div></div></div>
+    <div class="problem-list" id="problemList"></div>
+    <div class="side-foot">
+      <button class="mini-btn" id="resetBtn">清除进度</button>
+      <span class="hint-text">进度存本地浏览器</span>
+    </div>
+  </aside>
+
+  <!-- 中：题面 -->
+  <main class="statement">
+    <div class="stmt-tabs">
+      <button class="stmt-tab active" data-tab="statement">题目</button>
+      <button class="stmt-tab" data-tab="explain">讲解</button>
+      <button class="stmt-tab" data-tab="header">头文件</button>
+      <button class="stmt-tab" data-tab="tests">测试用例</button>
+      <button class="stmt-tab" data-tab="solution">参考答案</button>
+    </div>
+    <div class="stmt-body" id="stmtBody"></div>
+  </main>
+
+  <!-- 右：编辑器 + 结果 -->
+  <section class="workspace">
+    <div class="editor-head">
+      <span class="file-name" id="fileName">main.c</span>
+      <div class="editor-actions">
+        <button class="act-btn ghost" id="resetCodeBtn" title="恢复初始代码">重置</button>
+        <button class="act-btn ghost" id="fillSolutionBtn" title="填入参考答案">填答案</button>
+        <button class="act-btn primary" id="runBtn">运行测试 <kbd>Ctrl+Enter</kbd></button>
+      </div>
+    </div>
+    <div class="editor-wrap">
+      <div class="gutter" id="gutter"></div>
+      <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+    </div>
+    <div class="result-head">
+      <span>运行结果</span>
+      <span class="result-summary" id="resultSummary"></span>
+    </div>
+    <div class="result-body" id="resultBody">
+      <div class="empty-hint">点击「运行测试」编译并提交到本机 gcc 判题</div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 复习手册视图 ============ -->
+<div class="handbook-view" id="handbookView" style="display:none">
+  <div class="handbook-bar">
+    <span class="hb-title">OS 上机考试复习手册</span>
+    <span class="hb-meta">纯 C 代码题 · 调度 + 内存 + 同步 · 2026-12-19</span>
+  </div>
+  <div class="handbook-content" id="handbookContent"></div>
+</div>
+
+<script src="problems.js"></script>
+<script src="handbook.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

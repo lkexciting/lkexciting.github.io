@@ -27,6 +27,7 @@ import SidebarToggle from "./SidebarToggle"
 import PrevNext from "./PrevNext"
 import RelatedNotes from "./RelatedNotes"
 import StudyGuide from "./StudyGuide"
+import OsLabEntry from "./OsLabEntry"
 
 export {
   ArticleTitle,
@@ -58,4 +59,5 @@ export {
   PrevNext,
   RelatedNotes,
   StudyGuide,
+  OsLabEntry,
 }
