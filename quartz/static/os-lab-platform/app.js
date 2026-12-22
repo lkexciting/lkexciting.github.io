@@ -14,8 +14,8 @@
     1: { label: "掌握不完全", mark: "~", cls: "m1" },
     2: { label: "掌握", mark: "✓", cls: "m2" }
   };
-  let mastery = loadJSON(STORE_KEY, {});   // {eq01:0/1/2,...}
-  let codeCache = loadJSON(CODE_KEY, {}); // {eq01:"...",...}
+  let mastery = loadJSON(STORE_KEY, {});   // {01:0/1/2,...}
+  let codeCache = loadJSON(CODE_KEY, {}); // {01:"...",...}
   let busy = false;
 
   function loadJSON(k, def) {

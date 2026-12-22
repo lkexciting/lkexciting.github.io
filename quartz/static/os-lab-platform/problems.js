@@ -4,7 +4,7 @@
  */
 const PROBLEMS = [
   {
-    id: "eq01", no: "01", title: "计算跨了几页", category: "内存",
+    id: "01", no: "01", title: "计算跨了几页", category: "内存",
     tags: ["分页", "地址计算"], level: 1,
     brief: "给定区间 [start, end)，求它一共跨越多少个物理页。",
     statement: `<p>虚拟地址按 <code>PGSIZE</code> 切成页。给定半开区间 <code>[start, end)</code>，求这个区间落在几个不同的页里。</p>
@@ -34,7 +34,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq03", no: "03", title: "查询三级页表", category: "内存",
+    id: "03", no: "03", title: "查询三级页表", category: "内存",
     tags: ["Sv39", "get_pte"], level: 3,
     brief: "模拟 Sv39 三级页表查表：任一级缺 V 位就返回 NULL。",
     statement: `<p>用三个长度为 512 的数组模拟 Sv39 的三级页表。输入先给出若干页表项赋值，再给一个查询 <code>(i2, i1, i0)</code>。</p>
@@ -62,7 +62,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq04", no: "04", title: "建立单级映射", category: "内存",
+    id: "04", no: "04", title: "建立单级映射", category: "内存",
     tags: ["页表", "create_mapping"], level: 2,
     brief: "把连续虚页映射到连续物理页，写出每个 PTE。",
     statement: `<p>单级页表中，一个页表项的格式是 <code>PTE = (ppn &lt;&lt; 12) | perm</code>，其中 <code>ppn</code> 是物理页号，<code>perm</code> 是权限位。</p>
@@ -92,7 +92,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq05", no: "05", title: "检查整段内存能否读取", category: "内存",
+    id: "05", no: "05", title: "检查整段内存能否读取", category: "内存",
     tags: ["权限", "PTE"], level: 2,
     brief: "逐页检查 V 位和所需权限，找出第一个不合格的页。",
     statement: `<p>有一段连续内存，每页对应一个页表项 <code>pte[i]</code>（十六进制输入）。要检查整段是否都能以 <code>perm</code> 权限访问。</p>
@@ -122,7 +122,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq11", no: "11", title: "模拟 do_timer + schedule", category: "调度",
+    id: "11", no: "11", title: "模拟 do_timer + schedule", category: "调度",
     tags: ["调度", "时间片", "必考"], level: 3,
     brief: "按 counter 选最大者，全 0 时按 priority 重置后重选。",
     statement: `<p>模拟 Lab2 的调度器。输入 <code>n</code> 个进程，下标即 pid，<code>pid=0</code> 是 idle 不参与竞争。每个进程给出 <code>priority / counter / state</code>，<code>state=1</code> 表示可运行。</p>
@@ -159,7 +159,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq12", no: "12", title: "FCFS / SJF 等待时间", category: "调度",
+    id: "12", no: "12", title: "FCFS / SJF 等待时间", category: "调度",
     tags: ["调度", "FCFS", "SJF"], level: 2,
     brief: "非抢占调度下，算所有进程的等待时间总和。",
     statement: `<p>给定 <code>n</code> 个进程的到达时间 <code>at</code> 和服务时间 <code>bt</code>，分别用 <strong>FCFS</strong>（先来先服务）和 <strong>SJF</strong>（短作业优先，非抢占）调度，输出各自的<strong>等待时间总和</strong>。</p>
@@ -188,7 +188,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq13", no: "13", title: "RR 时间片轮转", category: "调度",
+    id: "13", no: "13", title: "RR 时间片轮转", category: "调度",
     tags: ["调度", "RR"], level: 2,
     brief: "输出 RR 调度下每次上 CPU 的进程 pid。",
     statement: `<p>实现时间片轮转（Round Robin）调度。所有进程按输入顺序入队，每次从队头取出一个进程，让它运行 <code>min(剩余时间, q)</code> 这么长时间，并输出它的 pid。</p>
@@ -218,7 +218,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq14", no: "14", title: "并发转账", category: "同步",
+    id: "14", no: "14", title: "并发转账", category: "同步",
     tags: ["互斥锁", "高并发", "高频"], level: 3,
     brief: "多线程同时给共享账户加钱，用锁保证结果精确。",
     statement: `<p><code>n</code> 个线程，每个线程循环 <code>iterations</code> 次，每次给全局账户 <code>balance</code> 加 1。正确的最终余额应该是 <code>n * iterations</code>。</p>
@@ -248,7 +248,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq15", no: "15", title: "实现可关闭的队列", category: "同步",
+    id: "15", no: "15", title: "实现可关闭的队列", category: "同步",
     tags: ["条件变量", "生产者消费者", "高频"], level: 4,
     brief: "带 close 语义的生产者消费者：关闭且排空后消费者才退出。",
     statement: `<p>经典有界缓冲区（容量固定 16），<code>nprod</code> 个生产者各生产 <code>total/nprod</code> 个 item，<code>ncons</code> 个消费者取走 item。</p>
@@ -282,7 +282,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq16", no: "16", title: "分页地址转换", category: "内存",
+    id: "16", no: "16", title: "分页地址转换", category: "内存",
     tags: ["分页", "地址转换"], level: 1,
     brief: "用页表把虚拟地址翻译成物理地址。",
     statement: `<p>给定页大小 <code>PGSIZE</code> 和若干页表项（虚页号 <code>vpn</code> → 物理页号 <code>ppn</code>），把虚拟地址 <code>va</code> 翻译成物理地址。</p>
@@ -311,7 +311,7 @@ const PROBLEMS = [
   },
 
   {
-    id: "eq18", no: "18", title: "信号量版生产者消费者", category: "同步",
+    id: "18", no: "18", title: "信号量版生产者消费者", category: "同步",
     tags: ["信号量", "生产者消费者", "bonus"], level: 3,
     brief: "用 sem_t 实现有界缓冲区，哨兵值让消费者优雅退出。",
     statement: `<p>用信号量实现有界缓冲区（容量 8）：<code>empty</code> 初值 CAP，<code>full</code> 初值 0，互斥锁保护缓冲区。</p>
