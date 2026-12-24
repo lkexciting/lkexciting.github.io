@@ -12,7 +12,7 @@ const OsLabEntry: QuartzComponent = ({ fileData, displayClass }: QuartzComponent
       <div class="os-lab-entry-body">
         <div class="os-lab-entry-title">上机考试练习平台</div>
         <div class="os-lab-entry-desc">
-          11 道编程题（题面 / 讲解 / 头文件 / 测试用例 / 参考答案）+ 复习手册，可在线写代码。
+          编程题（题面 / 讲解 / 头文件 / 测试用例 / 参考答案）+ 复习手册，可在线写代码。
           判题需本机 gcc：在本机运行平台目录的 start.bat 后，本页即可连接本机判题。
         </div>
         <a class="os-lab-entry-btn" href="/OS/练习平台/">

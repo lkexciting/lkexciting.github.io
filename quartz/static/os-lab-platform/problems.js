@@ -1,4 +1,4 @@
-/* OS 上机考试复习题库 —— 8 道纯 C 编程题（按老师 2026-12-22 二次调整：必考=调度算法（含两个小题），Bonus=内存地址翻译）
+/* OS 上机考试复习题库 —— 11 道纯 C 编程题（按老师 2026-12-22 二次调整：必考=调度算法（含两个小题），Bonus=内存地址翻译）
  * 每题格式：starter(待补全) + solution(可编译参考) + tests(stdin/expected)
  * 编译: gcc -std=gnu11 -O2 -Wall -Wextra -pthread
  */
@@ -216,8 +216,8 @@ const PROBLEMS = [
       { name: "隐藏 · 单进程", input: "1 2\n7 5\n", expected: "7 7 7\n", hidden: true }
     ]
   },
-
-
+
+
 
   {
     id: "08", no: "08", title: "分页地址转换", category: "内存·Bonus",
@@ -247,7 +247,189 @@ const PROBLEMS = [
       { name: "隐藏 · 小页", input: "1024 1\n3 4\n3500\n", expected: "4524\n", hidden: true }
     ]
   },
-
+
+  {
+    id: "09",
+    no: "09",
+    title: "HRRN 高响应比优先",
+    category: "调度·必考",
+    tags: [
+      "调度",
+      "HRRN",
+      "响应比"
+    ],
+    level: 3,
+    brief: "每次在已到达进程中选响应比最高的，输出等待时间总和。",
+    statement: "<p>高响应比优先（HRRN）是<strong>非抢占</strong>算法。每次要选下一个上 CPU 的进程时，在所有已到达且未完成的进程中计算响应比：</p>\n      <p style=\"text-align:center\">响应比 = (等待时间 + 服务时间) / 服务时间</p>\n      <p>选响应比最高的；平局按进程下标小的优先。若当前没有已到达的进程，时钟跳到最早到达时刻。</p>\n      <p>输出所有进程等待时间之和（等待时间 = 开始执行时刻 - 到达时间）。</p>",
+    params: [
+      {
+        name: "at",
+        desc: "到达时间"
+      },
+      {
+        name: "bt",
+        desc: "服务时间"
+      },
+      {
+        name: "n",
+        desc: "进程数"
+      }
+    ],
+    requirements: "<ul><li>实现 <code>int hrrn_wait(proc_t p[], int n)</code>。</li>\n      <li>响应比用 <code>double</code> 比较，不能用整数除法。</li>\n      <li>CPU 空闲时（没有已到达进程）要跳到最早 <code>at</code>。</li></ul>",
+    io: {
+      input: "第一行 n；接着 n 行 at bt",
+      output: "一个整数：HRRN 总等待时间"
+    },
+    header: "typedef struct { int at, bt, done; } proc_t;\nint hrrn_wait(proc_t p[], int n);",
+    hint: "等待 = t - at；每次选 (t-at+bt)/bt 最大的。",
+    explanation: "<p>HRRN 是 FCFS 和 SJF 的折中：老进程等待时间长，响应比自然高，不会被饿死；短进程服务时间短，响应比也高。所以它既照顾老进程又照顾短作业。</p>\n      <p>和 SJF 的唯一区别就是「挑哪个」：SJF 挑 <code>bt</code> 最小，HRRN 挑 <code>(t-at+bt)/bt</code> 最大。其余主循环（维护 <code>t</code>、跳空闲、累计等待）完全一样。</p>",
+    starter: "#include <stdio.h>\n#define MAXN 32\ntypedef struct { int at, bt, done; } proc_t;\n\n/* 返回 HRRN 下所有进程等待时间之和 */\nint hrrn_wait(proc_t p[], int n) {\n    /* TODO: 在这里实现 */\n    return 0;\n}\n\nint main(void) {\n    proc_t p[MAXN];\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++) scanf(\"%d %d\", &p[i].at, &p[i].bt);\n    printf(\"%d\\n\", hrrn_wait(p, n));\n    return 0;\n}\n",
+    solution: "#include <stdio.h>\n#define MAXN 32\ntypedef struct { int at, bt, done; } proc_t;\n\nint hrrn_wait(proc_t p[], int n) {\n    for (int i = 0; i < n; i++) p[i].done = 0;\n    int t = 0, wait = 0;\n    for (int k = 0; k < n; k++) {\n        int best = -1;\n        double best_r = -1;\n        for (int i = 0; i < n; i++) {\n            if (p[i].done || p[i].at > t) continue;\n            double r = (double)(t - p[i].at + p[i].bt) / p[i].bt;\n            if (r > best_r) { best_r = r; best = i; }\n        }\n        if (best == -1) {\n            for (int i = 0; i < n; i++)\n                if (!p[i].done && (best == -1 || p[i].at < p[best].at)) best = i;\n            t = p[best].at;\n            double best_r2 = -1;\n            for (int i = 0; i < n; i++) {\n                if (p[i].done || p[i].at > t) continue;\n                double r = (double)(t - p[i].at + p[i].bt) / p[i].bt;\n                if (r > best_r2) { best_r2 = r; best = i; }\n            }\n        }\n        wait += t - p[best].at;\n        t += p[best].bt;\n        p[best].done = 1;\n    }\n    return wait;\n}\n\nint main(void) {\n    proc_t p[MAXN];\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++) scanf(\"%d %d\", &p[i].at, &p[i].bt);\n    printf(\"%d\\n\", hrrn_wait(p, n));\n    return 0;\n}\n",
+    tests: [
+      {
+        name: "样例 1",
+        input: "3\n0 5\n1 3\n2 2\n",
+        expected: "9\n"
+      },
+      {
+        name: "样例 2 · 同时到达按响应比",
+        input: "3\n0 5\n0 3\n0 2\n",
+        expected: "12\n"
+      },
+      {
+        name: "边界 · CPU 空闲",
+        input: "2\n5 3\n5 1\n",
+        expected: "3\n"
+      },
+      {
+        name: "隐藏 · 长作业先到",
+        input: "2\n0 10\n1 2\n",
+        expected: "9\n",
+        hidden: true
+      }
+    ]
+  },
+
+  {
+    id: "10",
+    no: "10",
+    title: "SRTF 最短剩余时间优先",
+    category: "调度·必考",
+    tags: [
+      "调度",
+      "SRTF",
+      "抢占"
+    ],
+    level: 4,
+    brief: "抢占式 SJF：每个进程到达时可能抢占当前进程。",
+    statement: "<p>最短剩余时间优先（SRTF）是 <strong>SJF 的抢占版</strong>。每当有新进程到达时，比较它的剩余服务时间和当前正在跑进程的剩余时间：若新进程更短，则抢占。</p>\n      <p>用事件驱动模拟：每次只推进到「当前进程跑完」或「下一个进程到达」中较早的那个时刻。</p>\n      <p>输出所有进程完成时间之和。</p>",
+    params: [
+      {
+        name: "pid",
+        desc: "进程号"
+      },
+      {
+        name: "at",
+        desc: "到达时间"
+      },
+      {
+        name: "bt",
+        desc: "服务时间"
+      }
+    ],
+    requirements: "<ul><li>实现 <code>int srtf_finish_sum(proc_t p[], int n)</code>。</li>\n      <li>每次推进到下一个事件（当前跑完 or 新到达），不要逐 tick 模拟。</li>\n      <li>被抢占的进程保留剩余时间，下次继续跑。</li></ul>",
+    io: {
+      input: "第一行 n；接着 n 行 pid at bt",
+      output: "一个整数：所有进程完成时间之和"
+    },
+    header: "typedef struct { int pid, at, bt, remain, finish; } proc_t;\nint srtf_finish_sum(proc_t p[], int n);",
+    hint: "事件 = min(当前跑完时刻, 下一个到达时刻)。在到达点检查是否抢占。",
+    explanation: "<p>SRTF 的核心是「事件驱动」而不是「逐 tick 模拟」，否则时间大会超时。两个关键时间点：</p>\n      <ul><li>当前进程剩余时间 <code>remain</code> → 它会在 <code>now + remain</code> 跑完</li>\n      <li>下一个未到达进程的 <code>at</code> → 它会在那时到达</li></ul>\n      <p>取两者较小值推进。如果在到达点停下，检查新进程剩余时间是否比当前进程短，是则抢占。</p>",
+    starter: "#include <stdio.h>\n#define MAXN 32\ntypedef struct { int pid, at, bt, remain, finish; } proc_t;\n\n/* 返回所有进程完成时间之和 */\nint srtf_finish_sum(proc_t p[], int n) {\n    /* TODO: 在这里实现 */\n    return 0;\n}\n\nint main(void) {\n    proc_t p[MAXN];\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++) scanf(\"%d %d %d\", &p[i].pid, &p[i].at, &p[i].bt);\n    printf(\"%d\\n\", srtf_finish_sum(p, n));\n    return 0;\n}\n",
+    solution: "#include <stdio.h>\n#define MAXN 32\ntypedef struct { int pid, at, bt, remain, finish, done; } proc_t;\n\nint srtf_finish_sum(proc_t p[], int n) {\n    for (int i = 0; i < n; i++) { p[i].remain = p[i].bt; p[i].done = 0; }\n    int now = p[0].at;\n    for (int i = 1; i < n; i++) if (p[i].at < now) now = p[i].at;\n    int finished = 0, cur = -1;\n    while (finished < n) {\n        int best = -1;\n        for (int i = 0; i < n; i++) {\n            if (p[i].done || p[i].at > now) continue;\n            if (best == -1 || p[i].remain < p[best].remain) best = i;\n        }\n        if (best == -1) {\n            int next = -1;\n            for (int i = 0; i < n; i++)\n                if (!p[i].done && (next == -1 || p[i].at < p[next].at)) next = i;\n            now = p[next].at;\n            continue;\n        }\n        cur = best;\n        int next_event = now + p[cur].remain;\n        for (int i = 0; i < n; i++) {\n            if (p[i].done || p[i].at <= now) continue;\n            if (p[i].at < next_event) next_event = p[i].at;\n        }\n        int elapsed = next_event - now;\n        p[cur].remain -= elapsed;\n        now = next_event;\n        if (p[cur].remain == 0) {\n            p[cur].finish = now;\n            p[cur].done = 1;\n            finished++;\n        }\n    }\n    int sum = 0;\n    for (int i = 0; i < n; i++) sum += p[i].finish;\n    return sum;\n}\n\nint main(void) {\n    proc_t p[MAXN];\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++) scanf(\"%d %d %d\", &p[i].pid, &p[i].at, &p[i].bt);\n    printf(\"%d\\n\", srtf_finish_sum(p, n));\n    return 0;\n}\n",
+    tests: [
+      {
+        name: "样例 1 · 经典抢占",
+        input: "3\n1 0 8\n2 1 4\n3 2 2\n",
+        expected: "25\n"
+      },
+      {
+        name: "样例 2 · 无抢占=FCFS",
+        input: "3\n1 0 5\n2 5 3\n3 8 2\n",
+        expected: "23\n"
+      },
+      {
+        name: "边界 · 单进程",
+        input: "1\n1 0 7\n",
+        expected: "7\n"
+      },
+      {
+        name: "隐藏 · 多轮抢占",
+        input: "3\n1 0 10\n2 1 1\n3 2 1\n",
+        expected: "17\n",
+        hidden: true
+      }
+    ]
+  },
+
+  {
+    id: "11",
+    no: "11",
+    title: "周转时间与带权周转",
+    category: "调度·必考",
+    tags: [
+      "调度",
+      "周转时间",
+      "FCFS"
+    ],
+    level: 2,
+    brief: "算 FCFS 下平均周转时间和平均带权周转时间。",
+    statement: "<p>给定 <code>n</code> 个进程的到达时间 <code>at</code> 和服务时间 <code>bt</code>，用 FCFS 调度（非抢占，按到达顺序），输出：</p>\n      <ul><li>平均周转时间 = (完成时间 - 到达时间) 之和 / n</li>\n      <li>平均带权周转时间 = ((完成时间 - 到达时间) / 服务时间) 之和 / n</li></ul>\n      <p>结果保留两位小数。</p>",
+    params: [
+      {
+        name: "at",
+        desc: "到达时间"
+      },
+      {
+        name: "bt",
+        desc: "服务时间"
+      }
+    ],
+    requirements: "<ul><li>实现 <code>void fcfs_turnaround(proc_t p[], int n, double *avg_tat, double *avg_wtat)</code>。</li>\n      <li>带权周转用 <code>double</code>，不能用整数除法。</li>\n      <li>按到达时间升序调度，平局按输入顺序。</li></ul>",
+    io: {
+      input: "第一行 n；接着 n 行 at bt",
+      output: "两个浮点数（空格分隔，两位小数）"
+    },
+    header: "typedef struct { int at, bt, fin; } proc_t;\nvoid fcfs_turnaround(proc_t p[], int n, double *avg_tat, double *avg_wtat);",
+    hint: "完成时间 = max(当前时刻, 到达时间) + 服务时间。",
+    explanation: "<p>周转时间 = 完成 - 到达；带权周转 = 周转 / 服务。两者是考试最常考的统计指标。</p>\n      <p>FCFS 里关键是处理 CPU 空闲：若上一个进程完成时刻早于下一个进程到达时刻，时钟要跳到下一个到达时刻，否则完成时间会算错。</p>",
+    starter: "#include <stdio.h>\n#define MAXN 32\ntypedef struct { int at, bt, fin; } proc_t;\n\n/* 通过指针返回两个平均值 */\nvoid fcfs_turnaround(proc_t p[], int n, double *avg_tat, double *avg_wtat) {\n    /* TODO: 在这里实现 */\n    *avg_tat = 0; *avg_wtat = 0;\n}\n\nint main(void) {\n    proc_t p[MAXN];\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++) scanf(\"%d %d\", &p[i].at, &p[i].bt);\n    double a, b;\n    fcfs_turnaround(p, n, &a, &b);\n    printf(\"%.2f %.2f\\n\", a, b);\n    return 0;\n}\n",
+    solution: "#include <stdio.h>\n#define MAXN 32\ntypedef struct { int at, bt, fin; } proc_t;\n\nvoid fcfs_turnaround(proc_t p[], int n, double *avg_tat, double *avg_wtat) {\n    int order[MAXN];\n    for (int i = 0; i < n; i++) order[i] = i;\n    for (int i = 0; i < n - 1; i++)\n        for (int j = i + 1; j < n; j++)\n            if (p[order[j]].at < p[order[i]].at) {\n                int t = order[i]; order[i] = order[j]; order[j] = t;\n            }\n    int now = 0;\n    double sum_tat = 0, sum_wtat = 0;\n    for (int k = 0; k < n; k++) {\n        int i = order[k];\n        if (p[i].at > now) now = p[i].at;\n        p[i].fin = now + p[i].bt;\n        int tat = p[i].fin - p[i].at;\n        sum_tat += tat;\n        sum_wtat += (double)tat / p[i].bt;\n        now = p[i].fin;\n    }\n    *avg_tat = sum_tat / n;\n    *avg_wtat = sum_wtat / n;\n}\n\nint main(void) {\n    proc_t p[MAXN];\n    int n, i;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++) scanf(\"%d %d\", &p[i].at, &p[i].bt);\n    double a, b;\n    fcfs_turnaround(p, n, &a, &b);\n    printf(\"%.2f %.2f\\n\", a, b);\n    return 0;\n}\n",
+    tests: [
+      {
+        name: "样例 1",
+        input: "3\n0 5\n1 3\n2 2\n",
+        expected: "6.67 2.44\n"
+      },
+      {
+        name: "样例 2 · CPU 空闲",
+        input: "2\n5 3\n5 1\n",
+        expected: "3.50 2.50\n"
+      },
+      {
+        name: "边界 · 单进程",
+        input: "1\n0 7\n",
+        expected: "7.00 1.00\n"
+      },
+      {
+        name: "隐藏 · 全部同时到达",
+        input: "3\n0 4\n0 3\n0 2\n",
+        expected: "6.67 2.61\n",
+        hidden: true
+      }
+    ]
+  }
+
 ];
 
 if (typeof module !== "undefined") module.exports = PROBLEMS;
