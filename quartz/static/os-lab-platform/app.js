@@ -178,6 +178,84 @@
     $("gutter").scrollTop = $("codeEditor").scrollTop;
   }
 
+  /* 编辑器自动缩进：延续上一行缩进、行尾 { 加一层、块缩进/反缩进 */
+  const INDENT = "    ";
+  function lineStartOf(v, pos) { return v.lastIndexOf("\n", pos - 1) + 1; }
+  function lineEndOf(v, pos) {
+    const i = v.indexOf("\n", pos);
+    return i === -1 ? v.length : i;
+  }
+  function leadingIndent(line) {
+    const m = line.match(/^[ \t]*/);
+    return m ? m[0] : "";
+  }
+  function setSel(el, start, end) {
+    el.selectionStart = start;
+    el.selectionEnd = end;
+  }
+  function editorEnter(el) {
+    const s = el.selectionStart, en = el.selectionEnd, v = el.value;
+    const ls = lineStartOf(v, s), le = lineEndOf(v, en);
+    const before = v.substring(ls, s), after = v.substring(en, le);
+    const base = leadingIndent(before);
+    // 去掉行尾注释，判断光标前的代码是否以 { 或 ( 结尾
+    const codePart = before.replace(/\/\/.*$/, "").replace(/\/\*[\s\S]*?\*\//g, "").trimEnd();
+    const indent = /[{(]\s*$/.test(codePart) ? base + INDENT : base;
+    let insert;
+    if (after.trimStart().startsWith("}")) {
+      // 在 } 前回车：留出一层缩进的空行，把 } 留在下一行
+      insert = "\n" + indent + "\n" + base;
+    } else {
+      insert = "\n" + indent;
+    }
+    el.value = v.substring(0, s) + insert + v.substring(en);
+    const pos = s + 1 + indent.length;
+    setSel(el, pos, pos);
+    el.dispatchEvent(new Event("input"));
+  }
+  function editorTab(el, shift) {
+    const s = el.selectionStart, en = el.selectionEnd, v = el.value;
+    const ls = lineStartOf(v, s), le = lineEndOf(v, en);
+    const multi = s !== en || v.substring(ls, le).indexOf("\n") !== -1;
+    if (!multi && !shift) {
+      el.value = v.substring(0, s) + INDENT + v.substring(en);
+      setSel(el, s + INDENT.length, s + INDENT.length);
+    } else {
+      const lines = v.substring(ls, le).split("\n");
+      let firstDelta = 0, totalDelta = 0;
+      const out = lines.map((ln, idx) => {
+        let res, delta;
+        if (shift) {
+          if (ln.startsWith(INDENT)) { res = ln.slice(INDENT.length); delta = -INDENT.length; }
+          else if (/^[ \t]/.test(ln)) { res = ln.slice(1); delta = -1; }
+          else { res = ln; delta = 0; }
+        } else {
+          res = INDENT + ln; delta = INDENT.length;
+        }
+        if (idx === 0) firstDelta = delta;
+        totalDelta += delta;
+        return res;
+      }).join("\n");
+      el.value = v.substring(0, ls) + out + v.substring(le);
+      const start = s === ls ? ls : Math.max(ls, s + firstDelta);
+      const end = en === le ? ls + out.length : Math.max(start, en + totalDelta);
+      setSel(el, start, end);
+    }
+    el.dispatchEvent(new Event("input"));
+  }
+  function editorBackspace(el) {
+    const s = el.selectionStart, en = el.selectionEnd;
+    if (s !== en) return false;
+    const v = el.value, ls = lineStartOf(v, s), cur = v.substring(ls, s);
+    if (cur.length >= INDENT.length && /^ +$/.test(cur) && cur.endsWith(INDENT)) {
+      el.value = v.substring(0, s - INDENT.length) + v.substring(s);
+      setSel(el, s - INDENT.length, s - INDENT.length);
+      el.dispatchEvent(new Event("input"));
+      return true;
+    }
+    return false;
+  }
+
   /* ---------- 判题 ---------- */
   let judgeBase = null;   // 探测成功的判题后端基址；"" = 同源（start.bat 托管），"http://127.0.0.1:17826" = 跨域（线上页 + 本机后端）
   async function detectJudge() {
@@ -401,14 +479,19 @@
     });
     $("codeEditor").addEventListener("scroll", syncGutterScroll);
     $("codeEditor").addEventListener("keydown", e => {
-      if (e.key === "Tab") {
+      const el = e.target;
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        const el = e.target, s = el.selectionStart, en = el.selectionEnd;
-        el.value = el.value.substring(0, s) + "    " + el.value.substring(en);
-        el.selectionStart = el.selectionEnd = s + 4;
-        el.dispatchEvent(new Event("input"));
+        runTests();
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        editorTab(el, e.shiftKey);
+      } else if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        editorEnter(el);
+      } else if (e.key === "Backspace") {
+        if (editorBackspace(el)) e.preventDefault();
       }
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runTests(); }
     });
 
     $("runBtn").addEventListener("click", runTests);
