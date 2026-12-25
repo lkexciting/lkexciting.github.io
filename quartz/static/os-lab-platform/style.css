@@ -160,6 +160,21 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); heig
 .handbook-content th { background: #f8f9fb; font-weight: 600; }
 .handbook-content hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
 
+/* 手册手写区：代码块下照着打一遍 */
+.handbook-content pre:has(+ .hw) { margin-bottom: 0; border-radius: 8px 8px 0 0; }
+.hw { margin: 0 0 18px; }
+.hw-toggle { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed #b9c2d0; border-top: none; background: #f8f9fb; color: var(--muted); font-size: 12px; font-family: inherit; padding: 6px 14px; cursor: pointer; border-radius: 0 0 8px 8px; }
+.hw-toggle:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.hw-toggle.open { border-style: solid; color: var(--accent); background: var(--accent-soft); border-color: #b9c2d0; font-weight: 600; }
+.hw-body { border: 1px dashed #b9c2d0; border-top: none; border-radius: 0 0 8px 8px; overflow: hidden; background: var(--editor-bg); }
+.hw-ta { display: block; width: 100%; min-height: 140px; border: none; outline: none; resize: vertical; background: var(--editor-bg); color: var(--editor-fg); font-family: var(--mono); font-variant-ligatures: none; font-size: 12.5px; line-height: 1.55; padding: 12px 14px; tab-size: 4; white-space: pre; overflow: auto; }
+.hw-ta::placeholder { color: #5c6675; font-family: var(--sans); }
+.hw-foot { display: flex; align-items: center; justify-content: space-between; padding: 5px 12px; background: #191d23; border-top: 1px solid #2b3038; }
+.hw-stat { color: #9aa4b2; font-size: 11.5px; font-family: var(--mono); font-variant-ligatures: none; }
+.hw-clear { border: none; background: #2b3038; color: #c9d1d9; font-size: 11.5px; padding: 4px 10px; border-radius: 5px; cursor: pointer; font-family: inherit; }
+.hw-clear:hover { background: #363c46; }
+.hw-clear.danger { background: rgba(239,68,68,.18); color: #fca5a5; }
+
 @media (max-width: 1100px) {
   .app { grid-template-columns: 220px 1fr 1fr; }
   .stmt-body { padding: 18px; }

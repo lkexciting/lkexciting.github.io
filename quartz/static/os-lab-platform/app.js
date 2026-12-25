@@ -430,17 +430,123 @@
     return out.join("\n");
   }
 
+  /* ---------- 手册手写区：每个代码块下可手打一遍 ---------- */
+  const HW_KEY_PREFIX = "hbhw.";
+  function attachHandwrite() {
+    const pres = $("handbookContent").querySelectorAll("pre");
+    pres.forEach((pre, idx) => {
+      if (pre.nextElementSibling && pre.nextElementSibling.classList.contains("hw")) return;
+      const sig = (pre.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
+
+      const wrap = document.createElement("div");
+      wrap.className = "hw";
+
+      const btn = document.createElement("button");
+      btn.className = "hw-toggle";
+      btn.type = "button";
+
+      const body = document.createElement("div");
+      body.className = "hw-body";
+      body.hidden = true;
+
+      const ta = document.createElement("textarea");
+      ta.className = "hw-ta";
+      ta.spellcheck = false;
+      ta.autocomplete = "off";
+      ta.placeholder = "照着上面的代码手打一遍：Enter 延续缩进，行尾 { 自动加层，Tab / Shift+Tab 块缩进";
+
+      const foot = document.createElement("div");
+      foot.className = "hw-foot";
+      const stat = document.createElement("span");
+      stat.className = "hw-stat";
+      const clearBtn = document.createElement("button");
+      clearBtn.className = "hw-clear";
+      clearBtn.type = "button";
+      clearBtn.textContent = "清空";
+      foot.append(stat, clearBtn);
+
+      body.append(ta, foot);
+      wrap.append(btn, body);
+      pre.after(wrap);
+
+      const key = HW_KEY_PREFIX + idx;
+      const loadDraft = () => {
+        try {
+          const d = JSON.parse(localStorage.getItem(key) || "null");
+          if (d && d.sig === sig && typeof d.text === "string") return d.text;
+        } catch (e) { /* 草稿损坏则忽略 */ }
+        return "";
+      };
+      const statText = t => (t ? t.split("\n").length : 0) + " 行 · " + t.length + " 字";
+      const refreshBtn = () => {
+        const d = loadDraft();
+        btn.textContent = d ? "✍ 手写一遍（已有草稿 " + d.split("\n").length + " 行）" : "✍ 手写一遍";
+      };
+
+      ta.value = loadDraft();
+      stat.textContent = statText(ta.value);
+      refreshBtn();
+
+      ta.addEventListener("input", () => {
+        localStorage.setItem(key, JSON.stringify({ sig, text: ta.value }));
+        stat.textContent = statText(ta.value);
+        refreshBtn();
+      });
+      ta.addEventListener("keydown", e => {
+        if (e.key === "Tab") { e.preventDefault(); editorTab(ta, e.shiftKey); }
+        else if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); editorEnter(ta); }
+        else if (e.key === "Backspace") { if (editorBackspace(ta)) e.preventDefault(); }
+      });
+
+      btn.addEventListener("click", () => {
+        body.hidden = !body.hidden;
+        btn.classList.toggle("open", !body.hidden);
+        if (!body.hidden) {
+          ta.value = loadDraft();
+          stat.textContent = statText(ta.value);
+          ta.focus();
+        }
+      });
+
+      let armed = false, timer = null;
+      clearBtn.addEventListener("click", () => {
+        if (!armed) {
+          armed = true;
+          clearBtn.textContent = "确认清空？";
+          clearBtn.classList.add("danger");
+          timer = setTimeout(() => {
+            armed = false;
+            clearBtn.textContent = "清空";
+            clearBtn.classList.remove("danger");
+          }, 3000);
+          return;
+        }
+        clearTimeout(timer);
+        armed = false;
+        clearBtn.textContent = "清空";
+        clearBtn.classList.remove("danger");
+        ta.value = "";
+        localStorage.removeItem(key);
+        stat.textContent = statText("");
+        refreshBtn();
+        ta.focus();
+      });
+    });
+  }
+
   async function loadHandbook() {
     // 优先用内嵌常量（handbook.js），彻底避开中文文件名 fetch 的编码问题
     try {
       if (typeof HANDBOOK_MD !== "undefined" && HANDBOOK_MD) {
         $("handbookContent").innerHTML = mdToHtml(HANDBOOK_MD);
+        attachHandwrite();
         return;
       }
       const r = await fetch("handbook.md?" + Date.now());
       if (!r.ok) throw new Error("HTTP " + r.status);
       const md = await r.text();
       $("handbookContent").innerHTML = mdToHtml(md);
+      attachHandwrite();
     } catch (e) {
       $("handbookContent").innerHTML = `<p style="color:#dc2626">复习手册加载失败：${esc(e.message)}</p>`;
     }
@@ -463,6 +569,12 @@
         if (v === "handbook" && !$("handbookContent").innerHTML) loadHandbook();
       });
     });
+
+    // 支持 index.html#handbook 直达手册视图
+    if ((location.hash || "").replace(/^#/, "") === "handbook") {
+      const t = document.querySelector('.main-tab[data-view="handbook"]');
+      if (t) t.click();
+    }
 
     document.querySelectorAll(".stmt-tab").forEach(t => {
       t.addEventListener("click", () => {
