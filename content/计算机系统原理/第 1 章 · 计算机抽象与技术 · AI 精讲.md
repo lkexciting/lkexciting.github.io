@@ -31,10 +31,10 @@ aliases:
 ### 1.1.1 从 ENIAC 说起
 
 - **ENIAC**（1946）：第一台真正实用的电子计算机
-	- 体积巨大、重约 30 吨，含 18 000 多个**真空管**（vacuum tube）
-	- 速度：5000 次加法/秒，或 400 次乘法/秒
-	- 采用**十进制**（decimal）表示与运算；存储器由 20 个**累加器**（accumulator）构成，每个累加器存 10 位十进制数，每一位用 10 个真空管表示
-	- **手动编程**（manual programming）：靠拨动开关、插拔电缆（plugboard）来"写程序"——程序即硬件连线
+  - 体积巨大、重约 30 吨，含 18 000 多个**真空管**（vacuum tube）
+  - 速度：5000 次加法/秒，或 400 次乘法/秒
+  - 采用**十进制**（decimal）表示与运算；存储器由 20 个**累加器**（accumulator）构成，每个累加器存 10 位十进制数，每一位用 10 个真空管表示
+  - **手动编程**（manual programming）：靠拨动开关、插拔电缆（plugboard）来"写程序"——程序即硬件连线
 - 对比今天：一颗手机 SoC 每秒可完成 10^(10) 量级的运算，存储容量以 GB 计。这就是本章后续"技术趋势"要解释的指数增长。
 
 > 考点/常识：ENIAC 是**十进制、非存储程序**（non-stored-program）的代表；"存储程序"（stored-program）思想（程序与数据同存于存储器）由 EDVAC/冯·诺依曼结构确立，是后面第 4 章"指令从存储器取出来执行"的前提。
@@ -54,9 +54,9 @@ aliases:
 
 - **PMD**（Personal Mobile Device，个人移动设备）：电池供电、永远联网、几百美元量级——智能手机、平板、电子眼镜
 - **云计算**（cloud computing）：
-	- **WSC**（Warehouse Scale Computer，仓库级计算机）：把成千上万台服务器当作一台机器来管理的数据中心
-	- **SaaS**（Software as a Service）：软件即服务
-	- 现代应用是"**一部分跑在 PMD 上、一部分跑在云上**"的混合体（如语音助手、地图导航）
+  - **WSC**（Warehouse Scale Computer，仓库级计算机）：把成千上万台服务器当作一台机器来管理的数据中心
+  - **SaaS**（Software as a Service）：软件即服务
+  - 现代应用是"**一部分跑在 PMD 上、一部分跑在云上**"的混合体（如语音助手、地图导航）
 - 结论：**每台计算机背后都是一台数据中心**——这解释了为什么"能效（performance per watt）"比"峰值性能"更重要（见 §1.7 功耗墙）。
 
 ### 1.1.4 本课程要回答的五个问题
@@ -102,11 +102,11 @@ I/O 系统（含操作系统）   → 决定 I/O 操作有多快
 
 - **应用软件**（application software）：用高级语言（high-level language, HLL）编写
 - **系统软件**（system software）：
-	- **编译器**（compiler）：把 HLL 代码翻译为机器码（machine code）
-	- **操作系统**（operating system, OS）：提供"服务代码"
-		- 处理输入/输出（I/O）
-		- 管理存储器与存储（memory and storage）
-		- 调度任务、共享资源（scheduling tasks & sharing resources）
+  - **编译器**（compiler）：把 HLL 代码翻译为机器码（machine code）
+  - **操作系统**（operating system, OS）：提供"服务代码"
+    - 处理输入/输出（I/O）
+    - 管理存储器与存储（memory and storage）
+    - 调度任务、共享资源（scheduling tasks & sharing resources）
 - **硬件**（hardware）：处理器（processor）、存储器（memory）、I/O 控制器（I/O controller）
 
 ### 1.3.2 程序代码的三个层级
@@ -180,7 +180,7 @@ hello.c ──(预处理器 cpp)──> hello.i ──(编译器 cc1)──> hel
 - **数据通路**（datapath）：对数据执行运算（ALU、寄存器堆 register file）
 - **控制器**（control）：给 datapath、存储器排序——"指挥"数据通路按时序工作
 - **Cache（高速缓存）**：小而快的 **SRAM** 存储器，用于**立即访问**（immediate access）近期用到的数据
-	- 为什么需要：处理器比主存快得多（第 5 章"存储墙" memory wall）
+  - 为什么需要：处理器比主存快得多（第 5 章"存储墙" memory wall）
 
 典型的芯片内部（如 Apple A12）包含多个 CPU 核、GPU、Cache、内存控制器、I/O 接口——**同一块硅片上集成整个系统**，称 SoC（System on Chip）。
 
@@ -198,9 +198,9 @@ hello.c ──(预处理器 cpp)──> hello.i ──(编译器 cc1)──> hel
 
 - **易失性主存**（volatile main memory, DRAM）：断电即丢失指令与数据
 - **非易失性二级存储**（non-volatile secondary memory）：
-	- 磁盘（magnetic disk）
-	- Flash memory（SSD、U 盘）
-	- 光盘（optical disk: CD-ROM、DVD）
+  - 磁盘（magnetic disk）
+  - Flash memory（SSD、U 盘）
+  - 光盘（optical disk: CD-ROM、DVD）
 - 层次关系：寄存器 → Cache(SRAM) → 主存(DRAM) → Flash/磁盘 → 磁带/云（第 5 章展开）
 
 ### 1.4.7 网络（Networks）
@@ -230,9 +230,9 @@ hello.c ──(预处理器 cpp)──> hello.i ──(编译器 cc1)──> hel
 - 电子技术持续演进：**容量与性能提升、成本下降**
 - **摩尔定律**（Moore's Law）：集成电路上晶体管数约每 18~24 个月翻一番（原始表述为每年翻番，后修正）
 - 三条经验规律（教材给出）：
-	- **DRAM 容量**每 2~3 年翻 4 倍（增长最快）
-	- **处理器性能**（单核）每年提升约 1.5 倍（后被功耗墙打断，见 §1.7）
-	- **磁盘密度**每年提升约 1.4 倍
+  - **DRAM 容量**每 2~3 年翻 4 倍（增长最快）
+  - **处理器性能**（单核）每年提升约 1.5 倍（后被功耗墙打断，见 §1.7）
+  - **磁盘密度**每年提升约 1.4 倍
 
 ![[Ch1-P33-DRAM容量增长.webp]]
 
@@ -240,9 +240,9 @@ hello.c ──(预处理器 cpp)──> hello.i ──(编译器 cc1)──> hel
 
 - **硅**（silicon）是**半导体**（semiconductor）
 - 掺入不同材料改变其电学性质：
-	- **导体**（conductor）：电阻极小
-	- **绝缘体**（insulator）：电阻极大
-	- **开关**（switch）：由 MOS 晶体管实现——**用电压控制导通/截止**，这就是"1 和 0"的物理载体
+  - **导体**（conductor）：电阻极小
+  - **绝缘体**（insulator）：电阻极大
+  - **开关**（switch）：由 MOS 晶体管实现——**用电压控制导通/截止**，这就是"1 和 0"的物理载体
 - 现代 IC 的基石是 **CMOS**（Complementary MOS）：NMOS + PMOS 互补，静态几乎不耗电（这是 §1.7 功耗公式的前提）
 
 ### 1.5.3 集成电路的制造流程
@@ -447,11 +447,11 @@ P_new/P_old=(C_old×0.85×(V_old×0.85)²×F_old×0.85)/(C_old×V_old²×F_old)=
 - **多核微处理器**（multicore microprocessor）：一颗芯片上集成多个处理器（core）
 - 需要**显式并行编程**（explicitly parallel programming）——程序员必须自己把工作切开
 - 与**指令级并行**（instruction level parallelism, ILP）对比：
-	- ILP 由硬件在一次执行多条指令，**对程序员透明**（hidden from the programmer）
-	- 多核并行**对程序员可见**，很难做好：
-		- 为性能而编程（programming for performance）
-		- **负载均衡**（load balancing）
-		- 优化**通信与同步**（communication and synchronization）
+  - ILP 由硬件在一次执行多条指令，**对程序员透明**（hidden from the programmer）
+  - 多核并行**对程序员可见**，很难做好：
+    - 为性能而编程（programming for performance）
+    - **负载均衡**（load balancing）
+    - 优化**通信与同步**（communication and synchronization）
 
 ![[Ch1-P54-单核性能增长停滞.webp]]
 
@@ -472,10 +472,10 @@ P_new/P_old=(C_old×0.85×(V_old×0.85)²×F_old×0.85)/(C_old×V_old²×F_old)=
 - **基准测试程序**（benchmark）：用来测量性能、且**被认为代表真实负载**的程序集合
 - **SPEC**（Standard Performance Evaluation Corporation）：制定 CPU、I/O、Web 等基准的标准化组织
 - **SPEC CPU2006**：
-	- 执行一组选定程序的 elapsed time
-	- I/O 可忽略 → 聚焦 **CPU 性能**
-	- 结果**相对于参考机**（reference machine）归一化
-	- 汇总方式：各程序性能比的**几何平均**（geometric mean）
+  - 执行一组选定程序的 elapsed time
+  - I/O 可忽略 → 聚焦 **CPU 性能**
+  - 结果**相对于参考机**（reference machine）归一化
+  - 汇总方式：各程序性能比的**几何平均**（geometric mean）
 
 n√(Π_(i=1)ⁿ Execution time ratio_i)
 
